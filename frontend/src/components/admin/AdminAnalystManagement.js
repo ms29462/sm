@@ -285,9 +285,9 @@ const AdminAnalystManagement = () => {
                 <div className="p-3 bg-blue-500/5 border border-blue-500/20 rounded-sm">
                   <p className="text-xs font-bold text-blue-400 uppercase tracking-widest mb-2">Activation Link</p>
                   <p className="text-xs text-muted-foreground break-all mb-2">
-                    http://localhost:3000/analyst/activate/{selected.activation_token}
+                    https://www.soccermatch.app/analyst/activate/{selected.activation_token}
                   </p>
-                  <button onClick={() => navigator.clipboard.writeText(`http://localhost:3000/analyst/activate/${selected.activation_token}`).then(() => toast.success("Copied!"))}
+                  <button onClick={() => navigator.clipboard.writeText(`https://www.soccermatch.app/analyst/activate/${selected.activation_token}`).then(() => toast.success("Copied!"))}
                     className="text-xs border border-blue-500/30 text-blue-400 rounded-sm px-3 py-1.5 hover:bg-blue-500/10 transition-colors">
                     Copy Link
                   </button>
