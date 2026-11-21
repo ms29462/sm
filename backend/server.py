@@ -8094,7 +8094,7 @@ async def invite_analyst(data: dict, current_user: dict = Depends(get_current_us
         "badges": [],
     }
     await db.analysts.insert_one(analyst_doc)
-    frontend_url = os.environ.get("FRONTEND_URL", "http://localhost:3000")
+    frontend_url = os.environ.get("FRONTEND_URL", "https://www.soccermatch.app")
     activation_link = f"{frontend_url}/analyst/activate/{activation_token}"
     # Send invitation email
     try:
