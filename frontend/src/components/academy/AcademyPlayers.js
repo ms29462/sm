@@ -15,7 +15,7 @@ const GENDERS = ['Male', 'Female'];
 
 const EMPTY_FORM = {
   name: '', position: '', secondary_position: '', nationality: '', nationality_2: '',
-  age: '', height: '', weight: '', preferred_foot: '', current_club: '',
+  date_of_birth: '', age: '', height: '', weight: '', preferred_foot: '', current_club: '',
   playing_level: '', league: '', highlight_video: '', profile_picture: '',
   gender: '', games: '', goals: '', assists: '',
   season_games: '', season_goals: '', season_assists: '', description: '',
@@ -59,7 +59,7 @@ const AcademyPlayers = () => {
     setForm({
       name: p.name || '', position: p.position || '', secondary_position: p.secondary_position || '',
       nationality: p.nationality || '', nationality_2: p.nationality_2 || '',
-      age: p.age || '', height: p.height || '', weight: p.weight || '',
+      date_of_birth: p.date_of_birth || '', age: p.age || '', height: p.height || '', weight: p.weight || '',
       preferred_foot: p.preferred_foot || '', current_club: p.current_club || '',
       playing_level: p.playing_level || '', league: p.league || '',
       highlight_video: p.highlight_video || '', profile_picture: p.profile_picture || '',
@@ -384,6 +384,9 @@ const AcademyPlayers = () => {
                     <option value="">{t('academy_players.select_optional')}</option>
                     {NATIONALITIES.map(n => <option key={n} value={n}>{n}</option>)}
                   </select>
+                </Field>
+                <Field label={t('academy_players.date_of_birth')}>
+                  <Input type="date" value={form.date_of_birth} onChange={e => set('date_of_birth', e.target.value)} className={inp} />
                 </Field>
                 <Field label={t('academy_players.age')}>
                   <Input type="number" value={form.age} onChange={e => set('age', e.target.value)} className={inp} placeholder="e.g., 18" />

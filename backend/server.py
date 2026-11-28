@@ -969,6 +969,7 @@ class AcademyPlayerCreate(BaseModel):
     secondary_position: Optional[str] = None
     nationality: Optional[str] = None
     nationality_2: Optional[str] = None
+    date_of_birth: Optional[str] = None
     age: Optional[int] = None
     height: Optional[int] = None
     weight: Optional[int] = None
