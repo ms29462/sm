@@ -378,6 +378,27 @@ async def send_unread_messages_reminder(email: str, recipient_name: str, unread_
     await send_email(email, f"You have {msg_label} on SoccerMatch", get_base_template(content, "Unread Messages"))
 
 
+async def send_password_reset(email: str, reset_link: str):
+    content = f"""
+      <h1 style="color:#c8f135;font-size:24px;margin:0 0 16px;font-family:Georgia,serif;text-transform:uppercase;">Password Reset</h1>
+      <p style="color:#ccc;font-size:15px;line-height:1.6;margin:0 0 24px;">
+        You requested a password reset for your Soccer Match account. Click the button below to set a new password.
+        This link expires in <strong style="color:#fff;">1 hour</strong>.
+      </p>
+      <table cellpadding="0" cellspacing="0" style="margin:0 0 24px;">
+        <tr>
+          <td style="background-color:#c8f135;border-radius:4px;padding:14px 28px;">
+            <a href="{reset_link}" style="color:#000;font-weight:700;font-size:14px;text-decoration:none;text-transform:uppercase;letter-spacing:1px;">Reset My Password</a>
+          </td>
+        </tr>
+      </table>
+      <p style="color:#888;font-size:13px;margin:0 0 8px;">Or copy this link into your browser:</p>
+      <p style="color:#555;font-size:12px;word-break:break-all;margin:0 0 24px;">{reset_link}</p>
+      <p style="color:#555;font-size:13px;">If you did not request a password reset, you can safely ignore this email — your password will not change.</p>
+    """
+    await send_email(email, "Reset your Soccer Match password", get_base_template(content, "Password Reset"))
+
+
 async def send_credit_purchase_confirmation(email: str, name: str, credits: int, pack_name: str, amount: str):
     content = f"""
       <h1 style="color:#c8f135;font-size:24px;margin:0 0 16px;font-family:Georgia,serif;text-transform:uppercase;">Payment Confirmed ✓</h1>

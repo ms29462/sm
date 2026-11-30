@@ -41,6 +41,7 @@ from email_service import (
     send_admin_new_chat_request, send_admin_chat_request_accepted,
     send_opportunity_published, send_unread_messages_reminder,
     send_new_application_received, send_admin_new_user_pending, send_unviewed_applications_digest,
+    send_password_reset,
     send_new_opportunity_match, send_admin_new_opportunity,
     send_rejection_with_feedback, send_player_registration_rejection
 )
@@ -10117,27 +10118,9 @@ async def forgot_password(request: Request, data: dict):
 
     reset_link = f"https://www.soccermatch.app/reset-password/{token}"
     try:
-        import resend as resend_module
-        resend_module.api_key = os.environ.get("RESEND_API_KEY", "")
-        resend_module.Emails.send({
-            "from": "noreply@soccer-match.org",
-            "to": email,
-            "subject": "Reset your Soccer Match password",
-            "html": f"""
-            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-                <h2 style="color: #c8f65a;">Soccer Match — Password Reset</h2>
-                <p>You requested a password reset. Click the button below to set a new password.</p>
-                <p>This link expires in <strong>1 hour</strong>.</p>
-                <a href="{reset_link}" style="display: inline-block; background: #c8f65a; color: #000; font-weight: bold; padding: 12px 24px; border-radius: 4px; text-decoration: none; margin: 16px 0;">
-                    Reset Password
-                </a>
-                <p style="color: #888; font-size: 12px;">If you did not request this, you can safely ignore this email.</p>
-                <p style="color: #888; font-size: 12px;">Or copy this link: {reset_link}</p>
-            </div>
-            """
-        })
+        await send_password_reset(email, reset_link)
     except Exception as e:
-        print(f"Password reset email error: {e}")
+        logger.error(f"Password reset email error for {email}: {e}")
 
     return {"message": "If this email exists, a reset link has been sent."}
 
