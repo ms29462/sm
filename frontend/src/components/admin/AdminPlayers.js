@@ -112,9 +112,13 @@ const AdminPlayers = () => {
 
   const activePlayers = players.filter(p => !p.rejected);
   const rejectedPlayers = players.filter(p => p.rejected);
+  const pendingPlayers = activePlayers.filter(p => !p.approved);
 
-  const filteredPlayers = (ageFilter === 'rejected' ? rejectedPlayers : activePlayers)
-    .filter(p => {
+  const filteredPlayers = (
+    ageFilter === 'rejected' ? rejectedPlayers :
+    ageFilter === 'pending'  ? pendingPlayers  :
+    activePlayers
+  ).filter(p => {
       if (ageFilter === 'minors' && !p.is_minor) return false;
       if (ageFilter === 'adults' && p.is_minor) return false;
       if (ageFilter === 'new') {
@@ -135,7 +139,8 @@ const AdminPlayers = () => {
       return true;
     })
     .sort((a, b) => {
-      if (ageFilter === 'new') return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+      if (ageFilter === 'new')     return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+      if (ageFilter === 'pending') return new Date(b.created_at || 0) - new Date(a.created_at || 0);
       if (ageFilter === 'rejected') return new Date(b.rejected_at || 0) - new Date(a.rejected_at || 0);
       return 0;
     });
@@ -171,6 +176,7 @@ const AdminPlayers = () => {
       <div className="flex flex-wrap gap-2 mb-6">
         {[
           { id: 'all',      label: 'All Players', count: activePlayers.length },
+          { id: 'pending',  label: 'Pending',     count: pendingPlayers.length },
           { id: 'new',      label: 'New (30d)',   count: newPlayersCount },
           { id: 'minors',   label: 'Minors',      count: activePlayers.filter(p => p.is_minor).length },
           { id: 'adults',   label: 'Adults',      count: activePlayers.filter(p => !p.is_minor).length },
@@ -180,9 +186,11 @@ const AdminPlayers = () => {
             className={`px-4 py-2 text-xs font-bold uppercase rounded-sm border transition-colors ${
               ageFilter === f.id
                 ? f.id === 'new'      ? 'bg-green-500 text-black border-green-500'
+                : f.id === 'pending'  ? 'bg-yellow-500 text-black border-yellow-500'
                 : f.id === 'rejected' ? 'bg-red-600 text-white border-red-600'
                 : 'bg-primary text-black border-primary'
                 : f.id === 'new'      && f.count > 0 ? 'border-green-500/50 text-green-400 hover:border-green-500'
+                : f.id === 'pending'  && f.count > 0 ? 'border-yellow-500/50 text-yellow-400 hover:border-yellow-500'
                 : f.id === 'rejected' && f.count > 0 ? 'border-red-500/50 text-red-400 hover:border-red-500'
                 : 'border-white/10 text-muted-foreground hover:border-white/30'
             }`}>
