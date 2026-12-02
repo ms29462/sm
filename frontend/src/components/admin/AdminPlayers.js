@@ -399,6 +399,7 @@ const AdminPlayers = () => {
                       <Field label="Contract Status" value={player.contract_status} />
                       <Field label="Contract End" value={player.contract_end_date} />
                       <Field label="Market Value" value={player.market_value} />
+                      <Field label="Has Agent" value={player.has_agent === true ? 'Yes' : player.has_agent === false ? 'No' : null} />
                     </div>
                     {player.looking_for?.length > 0 && (
                       <div className="mt-3">
