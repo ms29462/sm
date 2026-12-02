@@ -989,6 +989,7 @@ class AcademyPlayerCreate(BaseModel):
     season_assists: Optional[int] = None
     description: Optional[str] = None
     full_game_videos: Optional[list] = None
+    has_agent: Optional[bool] = None
 
 
 # Federation Team Groups (Senior, U23, U20, U17, U15)

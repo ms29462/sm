@@ -19,7 +19,7 @@ const EMPTY_FORM = {
   playing_level: '', league: '', highlight_video: '', profile_picture: '',
   gender: '', games: '', goals: '', assists: '',
   season_games: '', season_goals: '', season_assists: '', description: '',
-  full_game_videos: [''],
+  full_game_videos: [''], has_agent: '',
 };
 
 const sel = "w-full bg-black/20 border border-white/10 rounded-sm h-10 px-3 text-sm text-white outline-none appearance-none cursor-pointer focus:border-primary";
@@ -67,6 +67,7 @@ const AcademyPlayers = () => {
       season_games: p.season_games || '', season_goals: p.season_goals || '', season_assists: p.season_assists || '',
       description: p.description || '',
       full_game_videos: (p.full_game_videos && p.full_game_videos.length > 0) ? p.full_game_videos : [''],
+      has_agent: p.has_agent === true ? 'yes' : p.has_agent === false ? 'no' : '',
     });
     setEditingId(p.user_id);
     setShowModal(true);
@@ -102,6 +103,7 @@ const AcademyPlayers = () => {
       const filteredVideos = form.full_game_videos.filter(v => v.trim());
       const payload = {
         ...form,
+        has_agent: form.has_agent === 'yes' ? true : form.has_agent === 'no' ? false : undefined,
         age: form.age ? parseInt(form.age) : undefined,
         height: form.height ? parseInt(form.height) : undefined,
         weight: form.weight ? parseInt(form.weight) : undefined,
@@ -485,6 +487,23 @@ const AcademyPlayers = () => {
                 <textarea value={form.description} onChange={e => set('description', e.target.value)}
                   className="w-full bg-black/20 border border-white/10 rounded-sm p-3 text-sm text-white outline-none focus:border-primary min-h-[80px]"
                   placeholder={t('academy_players.notes_placeholder')} />
+              </Field>
+
+              <Field label={t('academy_players.has_agent')}>
+                <div className="flex gap-2">
+                  {[['yes', t('academy_players.has_agent_yes')], ['no', t('academy_players.has_agent_no')], ['', t('academy_players.has_agent_unknown')]].map(([val, label]) => (
+                    <button key={val} type="button" onClick={() => set('has_agent', val)}
+                      className={`flex-1 h-10 rounded-sm border text-xs font-medium transition-colors ${
+                        form.has_agent === val
+                          ? val === 'yes' ? 'border-green-500 bg-green-500/10 text-green-400'
+                          : val === 'no'  ? 'border-red-500 bg-red-500/10 text-red-400'
+                          : 'border-primary bg-primary/10 text-primary'
+                          : 'border-white/10 text-muted-foreground hover:border-white/30'
+                      }`}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </Field>
             </div>
             <div className="flex gap-3 p-6 border-t border-border">
