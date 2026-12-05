@@ -24,6 +24,8 @@ const AdminCredits = () => {
   const [adjustAmount, setAdjustAmount] = useState(0);
   const [adjustNote, setAdjustNote] = useState("");
   const [search, setSearch] = useState("");
+  const [purchases, setPurchases] = useState([]);
+  const [purchasesLoading, setPurchasesLoading] = useState(false);
 
   useEffect(() => { loadPlayers(); loadAcademies(); }, []);
 
@@ -116,6 +118,18 @@ const AdminCredits = () => {
     }
   };
 
+  const loadPurchases = async () => {
+    setPurchasesLoading(true);
+    try {
+      const res = await api.getAdminCreditPurchases();
+      setPurchases(res.data.purchases || []);
+    } catch (e) {
+      toast.error("Failed to load purchases");
+    } finally {
+      setPurchasesLoading(false);
+    }
+  };
+
   const filteredPlayers = players.filter(p =>
     !search || p.name?.toLowerCase().includes(search.toLowerCase()) ||
     p.email?.toLowerCase().includes(search.toLowerCase())
@@ -155,36 +169,75 @@ const AdminCredits = () => {
               className={`flex-1 py-2 text-xs font-bold uppercase transition-colors ${tab === "academies" ? "bg-primary text-black" : "bg-black/20 text-muted-foreground hover:text-white"}`}>
               Academies
             </button>
+            <button onClick={() => { setTab("purchases"); setSearch(""); setSelected(null); if (purchases.length === 0) loadPurchases(); }}
+              className={`flex-1 py-2 text-xs font-bold uppercase transition-colors ${tab === "purchases" ? "bg-primary text-black" : "bg-black/20 text-muted-foreground hover:text-white"}`}>
+              Purchases
+            </button>
           </div>
-          <input value={search} onChange={e => setSearch(e.target.value)}
-            placeholder={tab === "players" ? "Search players..." : "Search academies..."}
-            className="w-full bg-black/20 border border-white/10 rounded-sm px-3 h-10 text-sm text-white outline-none focus:border-primary mb-3" />
-          <div className="space-y-2 max-h-[600px] overflow-y-auto">
-            {tab === "players" ? filteredPlayers.map(p => (
-              <div key={p.user_id} onClick={() => loadPlayerCredits(p)}
-                className={`bg-card border rounded-sm p-3 cursor-pointer transition-colors ${selected?.user_id === p.user_id && selectedType === "player" ? "border-primary" : "border-border/50 hover:border-white/30"}`}>
-                <p className="font-bold text-sm">{p.name}</p>
-                <div className="flex items-center justify-between mt-1">
-                  <p className="text-xs text-muted-foreground">{p.email}</p>
-                  <span className="text-xs font-bold text-primary">⭐ {p.credits || 0}</span>
-                </div>
+          {tab !== "purchases" && (
+            <>
+              <input value={search} onChange={e => setSearch(e.target.value)}
+                placeholder={tab === "players" ? "Search players..." : "Search academies..."}
+                className="w-full bg-black/20 border border-white/10 rounded-sm px-3 h-10 text-sm text-white outline-none focus:border-primary mb-3" />
+              <div className="space-y-2 max-h-[600px] overflow-y-auto">
+                {tab === "players" ? filteredPlayers.map(p => (
+                  <div key={p.user_id} onClick={() => loadPlayerCredits(p)}
+                    className={`bg-card border rounded-sm p-3 cursor-pointer transition-colors ${selected?.user_id === p.user_id && selectedType === "player" ? "border-primary" : "border-border/50 hover:border-white/30"}`}>
+                    <p className="font-bold text-sm">{p.name}</p>
+                    <div className="flex items-center justify-between mt-1">
+                      <p className="text-xs text-muted-foreground">{p.email}</p>
+                      <span className="text-xs font-bold text-primary">⭐ {p.credits || 0}</span>
+                    </div>
+                  </div>
+                )) : filteredAcademies.map(a => (
+                  <div key={a.user_id} onClick={() => loadAcademyCredits(a)}
+                    className={`bg-card border rounded-sm p-3 cursor-pointer transition-colors ${selected?.user_id === a.user_id && selectedType === "academy" ? "border-primary" : "border-border/50 hover:border-white/30"}`}>
+                    <p className="font-bold text-sm">{a.name}</p>
+                    <div className="flex items-center justify-between mt-1">
+                      <p className="text-xs text-muted-foreground">{a.email || a.city || ''}</p>
+                      <span className="text-xs font-bold text-primary">⭐ {a.credits || 0}</span>
+                    </div>
+                  </div>
+                ))}
               </div>
-            )) : filteredAcademies.map(a => (
-              <div key={a.user_id} onClick={() => loadAcademyCredits(a)}
-                className={`bg-card border rounded-sm p-3 cursor-pointer transition-colors ${selected?.user_id === a.user_id && selectedType === "academy" ? "border-primary" : "border-border/50 hover:border-white/30"}`}>
-                <p className="font-bold text-sm">{a.name}</p>
-                <div className="flex items-center justify-between mt-1">
-                  <p className="text-xs text-muted-foreground">{a.email || a.city || ''}</p>
-                  <span className="text-xs font-bold text-primary">⭐ {a.credits || 0}</span>
-                </div>
-              </div>
-            ))}
-          </div>
+            </>
+          )}
         </div>
 
-        {/* Credit Detail */}
+        {/* Credit Detail / Purchases */}
         <div className="lg:col-span-2">
-          {!selected ? (
+          {tab === "purchases" ? (
+            <div className="bg-card border border-border/50 rounded-sm p-4">
+              <div className="flex items-center justify-between mb-4">
+                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">All Credit Purchases</p>
+                <button onClick={loadPurchases} disabled={purchasesLoading}
+                  className="text-xs border border-white/10 rounded-sm px-3 py-1.5 text-muted-foreground hover:text-white hover:border-white/30 transition-colors disabled:opacity-50">
+                  {purchasesLoading ? "Loading..." : "Refresh"}
+                </button>
+              </div>
+              {purchasesLoading ? (
+                <p className="text-sm text-muted-foreground">Loading...</p>
+              ) : purchases.length === 0 ? (
+                <p className="text-sm text-muted-foreground">No credit purchases found.</p>
+              ) : (
+                <div className="space-y-2 max-h-[600px] overflow-y-auto">
+                  {purchases.map((tx, i) => (
+                    <div key={tx.id || i} className="flex items-center justify-between p-3 bg-black/20 rounded-sm">
+                      <div>
+                        <p className="text-sm font-bold">{tx.player_name}</p>
+                        <p className="text-xs text-muted-foreground">{tx.player_email}</p>
+                        {tx.reason && <p className="text-xs text-muted-foreground">{tx.reason}</p>}
+                      </div>
+                      <div className="text-right">
+                        <p className="text-sm font-bold text-green-400">+{tx.amount} cr.</p>
+                        <p className="text-xs text-muted-foreground">{tx.created_at?.slice(0, 10)}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : !selected ? (
             <div className="bg-card border border-border/50 rounded-sm p-12 text-center text-muted-foreground">
               Select a player to view credits
             </div>

@@ -8685,6 +8685,23 @@ async def admin_refund_credits(application_id: str, data: dict, current_user: di
         )
     return {"message": f"Refunded {credit_cost} credits"}
 
+@api_router.get("/admin/credit-purchases")
+async def admin_get_credit_purchases(current_user: dict = Depends(get_current_user)):
+    if current_user["role"] != "admin":
+        raise HTTPException(status_code=403)
+    transactions = await db.credit_transactions.find(
+        {"type": "credit_purchase"}, {"_id": 0}
+    ).sort("created_at", -1).to_list(500)
+    # Enrich with player names
+    user_ids = list({tx["user_id"] for tx in transactions if tx.get("user_id")})
+    users = await db.users.find({"id": {"$in": user_ids}}, {"_id": 0, "id": 1, "name": 1, "email": 1}).to_list(1000)
+    user_map = {u["id"]: u for u in users}
+    for tx in transactions:
+        u = user_map.get(tx.get("user_id"), {})
+        tx["player_name"] = u.get("name", "Unknown")
+        tx["player_email"] = u.get("email", "")
+    return {"purchases": transactions}
+
 
 # ============ STRIPE ENDPOINTS ============
 
