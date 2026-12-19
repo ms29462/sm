@@ -1,7 +1,11 @@
 import os, json
 from openai import AsyncOpenAI
 
-client = AsyncOpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
+def _get_client():
+    key = os.environ.get("OPENAI_API_KEY")
+    if not key:
+        raise RuntimeError("OPENAI_API_KEY environment variable is not set")
+    return AsyncOpenAI(api_key=key)
 
 RECRUITMENT_SYSTEM = """You are Soccer Match AI, a knowledgeable assistant specialized in college soccer recruitment in the USA and Canada.
 You help football/soccer players understand NCAA, NAIA, NJCAA, and U SPORTS eligibility rules, scholarship opportunities, and how to optimize their recruitment profile.
@@ -76,6 +80,7 @@ Division III:
 
 
 async def get_recruitment_chat_response(messages: list, player_profile: dict | None) -> str:
+    client = _get_client()
     system_content = RECRUITMENT_SYSTEM
     if player_profile:
         profile_summary = {
@@ -146,6 +151,7 @@ SEARCH_TOOLS = [
 
 
 async def parse_player_search_query(query: str) -> dict:
+    client = _get_client()
     response = await client.chat.completions.create(
         model="gpt-4o-mini",
         messages=[
