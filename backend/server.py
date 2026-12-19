@@ -8708,17 +8708,19 @@ async def admin_get_credit_purchases(current_user: dict = Depends(get_current_us
 
 @api_router.post("/ai/recruitment-chat")
 async def ai_recruitment_chat(data: dict, current_user: dict = Depends(get_current_user)):
+    import traceback
     if current_user["role"] != "player":
         raise HTTPException(status_code=403)
     messages = data.get("messages", [])
     if not messages:
         raise HTTPException(status_code=400, detail="No messages provided")
-    player = await db.players.find_one({"user_id": current_user["id"]}, {"_id": 0})
     try:
+        player = await db.players.find_one({"user_id": current_user["id"]}, {"_id": 0})
         response = await get_recruitment_chat_response(messages, player)
     except Exception as e:
-        logger.error(f"AI chat error: {e}")
-        raise HTTPException(status_code=500, detail=f"AI service error: {e}")
+        tb = traceback.format_exc()
+        logger.error(f"AI chat error: {e}\n{tb}")
+        raise HTTPException(status_code=500, detail=f"AI service error: {type(e).__name__}: {e}")
     return {"response": response}
 
 @api_router.post("/ai/player-search")
