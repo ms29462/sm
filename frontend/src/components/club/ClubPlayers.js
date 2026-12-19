@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
-import { Users, Search, Heart, CheckCircle } from 'lucide-react';
+import { Users, Search, Heart, CheckCircle, Sparkles } from 'lucide-react';
 import { POSITIONS, LEVELS, COUNTRIES } from '@/lib/constants';
 
 const BADGE_ICONS = {
@@ -51,6 +51,8 @@ const ClubPlayers = () => {
   const [hasMore, setHasMore] = useState(true);
   const [filterMandate, setFilterMandate] = useState('');
   const [filterQuality, setFilterQuality] = useState('');
+  const [nlQuery, setNlQuery] = useState('');
+  const [nlLoading, setNlLoading] = useState(false);
   const [filters, setFilters] = useState({
     position: 'All',
     level: 'All',
@@ -126,6 +128,35 @@ const ClubPlayers = () => {
     setFilterMinAge(''); setFilterMaxAge(''); setFilterGender(''); setFilterMinHeight('');
     setFilterMaxHeight(''); setFilterFoot(''); setFilterLookingFor(''); setFilterContractStatus('');
     setFilterSecondaryPosition(''); setFilterMinWeight(''); setFilterMaxWeight('');
+    setNlQuery('');
+  };
+
+  const handleNLSearch = async () => {
+    if (!nlQuery.trim() || nlLoading) return;
+    setNlLoading(true);
+    try {
+      const res = await api.aiPlayerSearch(nlQuery);
+      const f = res.data.filters;
+      clearAllFilters();
+      if (f.position)            setFilters(prev => ({ ...prev, position: f.position }));
+      if (f.nationality)         setFilters(prev => ({ ...prev, nationality: f.nationality }));
+      if (f.name)                setFilters(prev => ({ ...prev, name: f.name }));
+      if (f.secondary_position)  setFilterSecondaryPosition(f.secondary_position);
+      if (f.min_age)             setFilterMinAge(String(f.min_age));
+      if (f.max_age)             setFilterMaxAge(String(f.max_age));
+      if (f.min_height)          setFilterMinHeight(String(f.min_height));
+      if (f.max_height)          setFilterMaxHeight(String(f.max_height));
+      if (f.min_weight)          setFilterMinWeight(String(f.min_weight));
+      if (f.max_weight)          setFilterMaxWeight(String(f.max_weight));
+      if (f.preferred_foot)      setFilterFoot(f.preferred_foot);
+      if (f.gender)              setFilterGender(f.gender);
+      if (f.nationality_2)       setFilterNationality2(f.nationality_2);
+      toast.success('Filters applied from AI search');
+    } catch {
+      toast.error('AI search failed, please try again');
+    } finally {
+      setNlLoading(false);
+    }
   };
 
   const hasActiveFilters = filters.name || filters.position !== 'All' || filters.level !== 'All' ||
@@ -157,6 +188,33 @@ const ClubPlayers = () => {
       <div className="mb-8">
         <h1 className="text-2xl md:text-3xl font-heading font-bold uppercase mb-2">{t('club_players.title')}</h1>
         <p className="text-muted-foreground">Find and save talented players</p>
+      </div>
+
+      {/* AI Natural Language Search */}
+      <div className="bg-card border border-primary/20 p-4 rounded-sm mb-4">
+        <div className="flex items-center gap-2 mb-2">
+          <Sparkles className="w-4 h-4 text-primary" />
+          <span className="text-xs font-bold uppercase tracking-widest text-primary">AI Search</span>
+          <span className="text-xs text-muted-foreground ml-1">— describe the player you're looking for in plain language</span>
+        </div>
+        <div className="flex gap-2">
+          <input
+            value={nlQuery}
+            onChange={e => setNlQuery(e.target.value)}
+            onKeyDown={e => e.key === 'Enter' && handleNLSearch()}
+            placeholder='e.g. "left-footed CB under 22, French, minimum 180cm" or "fast winger with dual nationality"'
+            className="flex-1 bg-black/20 border border-white/10 rounded-sm px-3 h-10 text-sm text-white outline-none focus:border-primary transition-colors"
+            disabled={nlLoading}
+          />
+          <button
+            onClick={handleNLSearch}
+            disabled={nlLoading || !nlQuery.trim()}
+            className="bg-primary text-black font-bold text-xs uppercase tracking-wide rounded-sm px-4 h-10 hover:bg-primary/90 transition-colors disabled:opacity-50 flex items-center gap-2 flex-shrink-0"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            {nlLoading ? 'Searching...' : 'Search'}
+          </button>
+        </div>
       </div>
 
       <div className="bg-card border border-border/50 p-4 md:p-6 rounded-sm mb-6">

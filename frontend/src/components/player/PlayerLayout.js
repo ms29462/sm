@@ -12,6 +12,7 @@ import MobileHeader from '@/components/mobile/MobileHeader';
 import { Star, Trophy, User, Briefcase, FileText, LogOut, Home, MessageCircle, Video, MessageSquare, Target, Sparkles, GraduationCap, CalendarCheck , Newspaper, TrendingUp, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
+import PlayerAIChat from '@/components/player/PlayerAIChat';
 
 const PlayerLayout = ({ children }) => {
   const { t } = useTranslation();
@@ -205,6 +206,9 @@ const PlayerLayout = ({ children }) => {
 
       {/* Mobile Bottom Navigation */}
       <MobileBottomNav role="player" />
+
+      {/* AI Recruitment Chat */}
+      <PlayerAIChat />
     </div>
   );
 };

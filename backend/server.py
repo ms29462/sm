@@ -28,6 +28,7 @@ from player_evaluation import (
 )
 from chat_video_manager import ChatRoomManager, VideoSessionManager, ChatMessage
 from chat_requests import ChatRequest, ChatRequestCreate, ChatRequestResponse
+from ai_service import get_recruitment_chat_response, parse_player_search_query
 from player_matching import (
     generate_benchmark_data, load_benchmark_data, get_player_match_scores,
     build_player_dict_from_transfermarkt_url, calculate_match_score_for_opportunity,
@@ -8701,6 +8702,38 @@ async def admin_get_credit_purchases(current_user: dict = Depends(get_current_us
         tx["player_name"] = u.get("name", "Unknown")
         tx["player_email"] = u.get("email", "")
     return {"purchases": transactions}
+
+
+# ============ AI ENDPOINTS ============
+
+@api_router.post("/ai/recruitment-chat")
+async def ai_recruitment_chat(data: dict, current_user: dict = Depends(get_current_user)):
+    if current_user["role"] != "player":
+        raise HTTPException(status_code=403)
+    messages = data.get("messages", [])
+    if not messages:
+        raise HTTPException(status_code=400, detail="No messages provided")
+    player = await db.players.find_one({"user_id": current_user["id"]}, {"_id": 0})
+    try:
+        response = await get_recruitment_chat_response(messages, player)
+    except Exception as e:
+        logger.error(f"AI chat error: {e}")
+        raise HTTPException(status_code=500, detail="AI service unavailable")
+    return {"response": response}
+
+@api_router.post("/ai/player-search")
+async def ai_player_search(data: dict, current_user: dict = Depends(get_current_user)):
+    if current_user["role"] not in ("club", "college", "college_agency", "agent", "specialist", "admin"):
+        raise HTTPException(status_code=403)
+    query = data.get("query", "").strip()
+    if not query:
+        raise HTTPException(status_code=400, detail="Query required")
+    try:
+        filters = await parse_player_search_query(query)
+    except Exception as e:
+        logger.error(f"AI player search error: {e}")
+        raise HTTPException(status_code=500, detail="AI service unavailable")
+    return {"filters": filters}
 
 
 # ============ STRIPE ENDPOINTS ============
