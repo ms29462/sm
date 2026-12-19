@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import NotificationBell from '@/components/ui/NotificationBell';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
+import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/AuthContext';
@@ -133,6 +134,7 @@ const MobileHeader = ({ title, showMenu = true, children }) => {
             <img src="/logo.png" alt="Soccer Match" className="h-7 w-auto" />
           </div>
           <div className="flex items-center gap-1">
+            <LanguageSwitcher />
             {showMenu && (
               <button onClick={() => setMenuOpen(true)} className="p-2 text-foreground">
                 <Menu className="w-6 h-6" />
@@ -173,8 +175,11 @@ const MobileHeader = ({ title, showMenu = true, children }) => {
               ))}
             </nav>
 
-            {/* Logout */}
-            <div className="p-4 border-t border-border" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 16px)' }}>
+            {/* Language + Logout */}
+            <div className="p-4 border-t border-border space-y-2" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 16px)' }}>
+              <div className="flex justify-center">
+                <LanguageSwitcher />
+              </div>
               <Button variant="ghost" className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10" onClick={handleLogout}>
                 <LogOut className="w-4 h-4 mr-3" />
                 Logout
