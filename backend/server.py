@@ -8715,7 +8715,7 @@ async def ai_recruitment_chat(data: dict, current_user: dict = Depends(get_curre
     if not messages:
         raise HTTPException(status_code=400, detail="No messages provided")
     try:
-        player = await db.players.find_one({"user_id": current_user["id"]}, {"_id": 0})
+        player = await db.players.find_one({"user_id": current_user["user_id"]}, {"_id": 0})
         response = await get_recruitment_chat_response(messages, player)
     except Exception as e:
         tb = traceback.format_exc()
