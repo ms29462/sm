@@ -10,7 +10,7 @@ const SCORES_PER_PAGE = 5;
 
 const InfoBox = () => {
   const [open, setOpen] = useState(false);
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   return (
     <div className="bg-card border border-border/50 rounded-sm mb-6">
       <button onClick={() => setOpen(!open)}
@@ -193,7 +193,7 @@ const MatchScores = () => {
                         <p className="font-medium">{opp.contract_duration || t('opp_card.flexible')}</p>
                       </div>
                     </div>
-                    <p className="text-sm text-muted-foreground line-clamp-2">{(i18n.language === 'fr' ? opp.description_fr : opp.description_en) || opp.description}</p>
+                    <p className="text-sm text-muted-foreground line-clamp-2">{opp.description}</p>
                   </div>
                   
                   <div className="ml-6 flex flex-col items-end gap-3">

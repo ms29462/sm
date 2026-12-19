@@ -23,8 +23,7 @@ const getFitScoreBg = (score) => {
 
 const OpportunityCard = ({ opp, matchScore, score, onApply, testId, hasApplied }) => {
   const navigate = useNavigate();
-  const { t, i18n } = useTranslation();
-  const oppDesc = (i18n.language === 'fr' ? opp.description_fr : opp.description_en) || opp.description;
+  const { t } = useTranslation();
   const [showConfirm, setShowConfirm] = useState(false);
   const [applying, setApplying] = useState(false);
   const handleApply = async () => {
@@ -137,8 +136,8 @@ const OpportunityCard = ({ opp, matchScore, score, onApply, testId, hasApplied }
             <span className="font-medium">{opp.contract_duration}</span>
           </div>
         )}
-        {oppDesc && (
-          <p className="text-muted-foreground text-xs mt-2 line-clamp-2">{oppDesc}</p>
+        {opp.description && (
+          <p className="text-muted-foreground text-xs mt-2 line-clamp-2">{opp.description}</p>
         )}
       </div>
 
