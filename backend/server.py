@@ -10440,20 +10440,6 @@ async def get_portfolio_player_applications(player_id: str, current_user: dict =
 
 fastapi_app.include_router(api_router)
 
-fastapi_app.add_middleware(
-    CORSMiddleware,
-    allow_credentials=True,
-    allow_origins=[
-        "https://www.soccer-match.org",
-        "https://soccer-match.org",
-        "https://www.soccermatch.app",
-        "https://soccermatch.app",
-        "http://localhost:3000"
-    ],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
