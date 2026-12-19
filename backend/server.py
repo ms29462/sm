@@ -8718,7 +8718,7 @@ async def ai_recruitment_chat(data: dict, current_user: dict = Depends(get_curre
         response = await get_recruitment_chat_response(messages, player)
     except Exception as e:
         logger.error(f"AI chat error: {e}")
-        raise HTTPException(status_code=500, detail="AI service unavailable")
+        raise HTTPException(status_code=500, detail=f"AI service error: {e}")
     return {"response": response}
 
 @api_router.post("/ai/player-search")
@@ -8732,7 +8732,7 @@ async def ai_player_search(data: dict, current_user: dict = Depends(get_current_
         filters = await parse_player_search_query(query)
     except Exception as e:
         logger.error(f"AI player search error: {e}")
-        raise HTTPException(status_code=500, detail="AI service unavailable")
+        raise HTTPException(status_code=500, detail=f"AI service error: {e}")
     return {"filters": filters}
 
 
