@@ -450,6 +450,12 @@
     "evaluations": "Evaluations",
     "browse": "Browse Players"
   },
+  "ai_chat": {
+    "subtitle": "Recruitment Assistant",
+    "welcome": "Hi! I'm Soccer Match AI, your personal recruitment assistant. I can help you understand NCAA / NAIA / U SPORTS eligibility, what college coaches look for, how to improve your profile, and much more. What would you like to know?",
+    "placeholder": "Ask about NCAA, eligibility, profile...",
+    "error": "Sorry, I couldn't answer that right now. Please try again."
+  },
   "home": {
     "dashboard": "DASHBOARD",
     "welcome_back": "Welcome back, {{name}}",

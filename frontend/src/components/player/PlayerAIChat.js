@@ -1,16 +1,21 @@
 import { useState, useEffect, useRef } from 'react';
 import { Bot, X, Send, Sparkles } from 'lucide-react';
 import { api } from '@/lib/api';
-
-const WELCOME = "Hi! I'm Soccer Match AI, your personal recruitment assistant. I can help you understand NCAA / NAIA / U SPORTS eligibility, what college coaches look for, how to improve your profile, and much more. What would you like to know?";
+import { useTranslation } from 'react-i18next';
 
 const PlayerAIChat = () => {
+  const { t, i18n } = useTranslation();
   const [open, setOpen]       = useState(false);
-  const [messages, setMessages] = useState([{ role: 'assistant', content: WELCOME }]);
+  const [messages, setMessages] = useState(() => [{ role: 'assistant', content: t('ai_chat.welcome'), isWelcome: true }]);
   const [input, setInput]     = useState('');
   const [loading, setLoading] = useState(false);
   const [profile, setProfile] = useState(null);
   const bottomRef = useRef(null);
+
+  // Update the welcome message when language changes (only if it's still the welcome)
+  useEffect(() => {
+    setMessages(prev => prev.map(m => m.isWelcome ? { ...m, content: t('ai_chat.welcome') } : m));
+  }, [i18n.language]);
 
   useEffect(() => {
     if (open && !profile) {
@@ -32,11 +37,11 @@ const PlayerAIChat = () => {
     setLoading(true);
     try {
       // Send only the conversation (without the initial greeting) to keep context clean
-      const payload = history.filter(m => !(m.role === 'assistant' && m.content === WELCOME));
+      const payload = history.filter(m => !m.isWelcome);
       const res = await api.aiRecruitmentChat(payload);
       setMessages([...history, { role: 'assistant', content: res.data.response }]);
     } catch {
-      setMessages([...history, { role: 'assistant', content: "Sorry, I couldn't answer that right now. Please try again." }]);
+      setMessages([...history, { role: 'assistant', content: t('ai_chat.error') }]);
     } finally {
       setLoading(false);
     }
@@ -72,7 +77,7 @@ const PlayerAIChat = () => {
             </div>
             <div>
               <p className="font-bold text-sm">Soccer Match AI</p>
-              <p className="text-xs text-muted-foreground">Recruitment Assistant</p>
+              <p className="text-xs text-muted-foreground">{t('ai_chat.subtitle')}</p>
             </div>
           </div>
 
@@ -117,7 +122,7 @@ const PlayerAIChat = () => {
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={handleKey}
-              placeholder="Ask about NCAA, eligibility, profile..."
+              placeholder={t('ai_chat.placeholder')}
               className="flex-1 bg-black/20 border border-white/10 rounded-sm px-3 h-9 text-sm text-white outline-none focus:border-primary transition-colors"
               disabled={loading}
             />
