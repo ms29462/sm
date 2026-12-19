@@ -5,105 +5,95 @@ import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/AuthContext';
+import { useTranslation } from 'react-i18next';
 import { Menu, X, Trophy, LogOut, ChevronRight, Home, User, Users, Heart, FileText, MessageCircle, GraduationCap, Flag, Building, Shield, Target, Briefcase, Activity, Settings } from 'lucide-react';
 
-const NAV_LINKS = {
+const getNavLinks = (t) => ({
   player: [
-    { to: '/player/news', label: 'News Feed' },
-    { to: '/player/dashboard', label: 'Dashboard' },
-    { to: '/player/profile', label: 'My Profile' },
-    { to: '/player/opportunities', label: 'Opportunities' },
-    { to: '/player/applications', label: 'My Applications' },
-    { to: '/player/match-scores', label: 'Match Scores' },
-    { to: '/player/kato', label: 'College Fit' },
-    { to: '/player/masterclass', label: 'Masterclass' },
-    { to: '/player/agents', label: 'Agents' },
-    { to: '/player/chats', label: 'My Chats' },
+    { to: '/player/news', label: t('layout.news_feed') },
+    { to: '/player/dashboard', label: t('layout.dashboard') },
+    { to: '/player/profile', label: t('layout.my_profile') },
+    { to: '/player/opportunities', label: t('layout.opportunities') },
+    { to: '/player/applications', label: t('layout.my_applications') },
+    { to: '/player/match-scores', label: t('layout.match_scores') },
+    { to: '/player/kato', label: t('layout.college_fit') },
+    { to: '/player/masterclass', label: t('layout.masterclass') },
+    { to: '/player/agents', label: t('layout.agents') },
+    { to: '/player/chats', label: t('layout.my_chats') },
   ],
   club: [
-    { to: '/club/news', label: 'News Feed' },
-    { to: '/club/dashboard', label: 'Dashboard' },
-    { to: '/club/profile', label: 'My Profile' },
-    { to: '/club/players', label: 'Browse Players' },
-    { to: '/club/opportunities', label: 'Opportunities' },
-    { to: '/club/applications', label: 'Applications' },
-    { to: '/club/favorites', label: 'Favorites' },
-    { to: '/club/pipeline', label: 'Pipeline' },
-    { to: '/club/scouting', label: 'Scouting Hub' },
-    { to: '/club/chats', label: 'My Chats' },
+    { to: '/club/news', label: t('layout.news_feed') },
+    { to: '/club/dashboard', label: t('layout.dashboard') },
+    { to: '/club/profile', label: t('layout.my_profile') },
+    { to: '/club/players', label: t('layout.browse_players') },
+    { to: '/club/opportunities', label: t('layout.opportunities') },
+    { to: '/club/applications', label: t('layout.applications') },
+    { to: '/club/favorites', label: t('layout.favorites') },
+    { to: '/club/pipeline', label: t('layout.pipeline') },
+    { to: '/club/scouting', label: t('layout.scouting_hub') },
+    { to: '/club/chats', label: t('layout.my_chats') },
   ],
   college: [
-    { to: '/college/news', label: 'News Feed' },
-    { to: '/college/dashboard', label: 'Dashboard' },
-    { to: '/college/profile', label: 'My Profile' },
-    { to: '/college/players', label: 'Browse Players' },
-    { to: '/college/opportunities', label: 'Opportunities' },
-    { to: '/college/applications', label: 'Applications' },
-    { to: '/college/favorites', label: 'Favorites' },
-    { to: '/college/pipeline', label: 'Pipeline' },
-    { to: '/college/chats', label: 'My Chats' },
+    { to: '/college/news', label: t('layout.news_feed') },
+    { to: '/college/dashboard', label: t('layout.dashboard') },
+    { to: '/college/profile', label: t('layout.my_profile') },
+    { to: '/college/players', label: t('layout.browse_players') },
+    { to: '/college/opportunities', label: t('layout.opportunities') },
+    { to: '/college/applications', label: t('layout.applications') },
+    { to: '/college/favorites', label: t('layout.favorites') },
+    { to: '/college/pipeline', label: t('layout.pipeline') },
+    { to: '/college/chats', label: t('layout.my_chats') },
   ],
   federation: [
-    { to: '/federation/news', label: 'News Feed' },
-    { to: '/federation/dashboard', label: 'Dashboard' },
-    { to: '/federation/profile', label: 'My Profile' },
-    { to: '/federation/players', label: 'Browse Players' },
-    { to: '/federation/recommended', label: 'Recommended' },
-    { to: '/federation/scouting', label: 'Scouting Hub' },
-    { to: '/federation/teams', label: 'Team Groups' },
-    { to: '/federation/favorites', label: 'Favorites' },
-    { to: '/federation/opportunities', label: 'Opportunities' },
-    { to: '/federation/applications', label: 'Applications' },
-    { to: '/federation/pipeline', label: 'Pipeline' },
-    { to: '/federation/chats', label: 'My Chats' },
+    { to: '/federation/news', label: t('layout.news_feed') },
+    { to: '/federation/dashboard', label: t('layout.dashboard') },
+    { to: '/federation/profile', label: t('layout.my_profile') },
+    { to: '/federation/players', label: t('layout.browse_players') },
+    { to: '/federation/recommended', label: t('layout.recommended') },
+    { to: '/federation/scouting', label: t('layout.scouting_hub') },
+    { to: '/federation/teams', label: t('layout.team_groups') },
+    { to: '/federation/favorites', label: t('layout.favorites') },
+    { to: '/federation/opportunities', label: t('layout.opportunities') },
+    { to: '/federation/applications', label: t('layout.applications') },
+    { to: '/federation/pipeline', label: t('layout.pipeline') },
+    { to: '/federation/chats', label: t('layout.my_chats') },
   ],
   agent: [
-    { to: '/agent/news', label: 'News Feed' },
-    { to: '/agent/dashboard', label: 'Dashboard' },
-    { to: '/agent/profile', label: 'My Profile' },
-    { to: '/agent/players', label: 'Players' },
-    { to: '/agent/portfolio', label: 'Portfolio' },
-    { to: '/agent/watchlist', label: 'Watchlist' },
-    { to: '/agent/opportunities', label: 'Opportunities' },
-    { to: '/agent/chats', label: 'My Chats' },
+    { to: '/agent/news', label: t('layout.news_feed') },
+    { to: '/agent/dashboard', label: t('layout.dashboard') },
+    { to: '/agent/profile', label: t('layout.my_profile') },
+    { to: '/agent/players', label: t('layout.players') },
+    { to: '/agent/portfolio', label: t('layout.portfolio') },
+    { to: '/agent/watchlist', label: t('layout.watchlist') },
+    { to: '/agent/opportunities', label: t('layout.opportunities') },
+    { to: '/agent/chats', label: t('layout.my_chats') },
   ],
   specialist: [
-    { to: '/specialist/news', label: 'News Feed' },
-    { to: '/specialist/dashboard', label: 'Dashboard' },
-    { to: '/specialist/profile', label: 'My Profile' },
-    { to: '/specialist/players', label: 'Players' },
-    { to: '/specialist/favorites', label: 'Favorites' },
-    { to: '/specialist/chats', label: 'Chats' },
+    { to: '/specialist/news', label: t('layout.news_feed') },
+    { to: '/specialist/dashboard', label: t('layout.dashboard') },
+    { to: '/specialist/profile', label: t('layout.my_profile') },
+    { to: '/specialist/players', label: t('layout.players') },
+    { to: '/specialist/favorites', label: t('layout.favorites') },
+    { to: '/specialist/chats', label: t('layout.my_chats') },
   ],
   analyst: [
-    { to: '/analyst/news', label: 'News Feed' },
-    { to: '/club/home', label: 'Dashboard' },
-    { to: '/analyst/profile', label: 'My Profile' },
-    { to: '/analyst/players', label: 'Players to Evaluate' },
-    { to: '/analyst/browse', label: 'Browse Players' },
-    { to: '/analyst/evaluations', label: 'Evaluations' },
-    { to: '/analyst/scouting', label: 'Scouting Hub' },
+    { to: '/analyst/news', label: t('layout.news_feed') },
+    { to: '/club/home', label: t('layout.dashboard') },
+    { to: '/analyst/profile', label: t('layout.my_profile') },
+    { to: '/analyst/players', label: t('layout.players_to_evaluate') },
+    { to: '/analyst/browse', label: t('layout.browse_players') },
+    { to: '/analyst/evaluations', label: t('layout.evaluations') },
+    { to: '/analyst/scouting', label: t('layout.scouting_hub') },
   ],
   admin: [
-    { to: '/admin/dashboard', label: 'Dashboard' },
-    { to: '/admin/duplicates', label: 'Duplicates' },
-    { to: '/admin/news', label: 'News Feed' },
-    { to: '/admin/players', label: 'Players' },
-    { to: '/admin/clubs', label: 'Clubs' },
-    { to: '/admin/federations', label: 'Federations' },
-    { to: '/admin/agents', label: 'Agents' },
-    { to: '/admin/specialists', label: 'Specialists' },
-    { to: '/admin/analysts', label: 'Analysts' },
-    { to: '/admin/colleges', label: 'Colleges' },
-    { to: '/admin/verification', label: 'Verification' },
-    { to: '/admin/opportunities', label: 'Opportunities' },
-    { to: '/admin/masterclass', label: 'Masterclass' },
-    { to: '/admin/videos', label: 'Videos' },
-    { to: '/admin/benchmark', label: 'Benchmark' },
-    { to: '/admin/chat-requests', label: 'Chat Requests' },
-    { to: '/admin/chats', label: 'Chat Rooms' },
+    { to: '/admin/dashboard', label: t('layout.dashboard') },
+    { to: '/admin/news', label: t('layout.news_feed') },
+    { to: '/admin/players', label: t('layout.players') },
+    { to: '/admin/opportunities', label: t('layout.opportunities') },
+    { to: '/admin/masterclass', label: t('layout.masterclass') },
+    { to: '/admin/chats', label: t('layout.my_chats') },
   ],
-};
+});
 
 const getRoleLabel = (role) => {
   const labels = { player: 'Player', club: 'Club', federation: 'Federation', agent: 'Agent', specialist: 'Specialist', admin: 'Admin', college: 'College', analyst: 'Analyst' };
@@ -115,6 +105,7 @@ const MobileHeader = ({ title, showMenu = true, children }) => {
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const handleLogout = () => {
     logout();
@@ -124,7 +115,7 @@ const MobileHeader = ({ title, showMenu = true, children }) => {
 
   const confirmLogout = () => setShowLogoutConfirm(true);
 
-  const links = NAV_LINKS[user?.role] || [];
+  const links = getNavLinks(t)[user?.role] || [];
 
   return (
     <>
@@ -182,7 +173,7 @@ const MobileHeader = ({ title, showMenu = true, children }) => {
               </div>
               <Button variant="ghost" className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10" onClick={handleLogout}>
                 <LogOut className="w-4 h-4 mr-3" />
-                Logout
+                {t('layout.logout')}
               </Button>
             </div>
           </div>

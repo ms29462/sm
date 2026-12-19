@@ -434,7 +434,21 @@
     "logout": "Déconnexion",
     "sign_out": "Se déconnecter",
     "sign_out_confirm": "Êtes-vous sûr de vouloir vous déconnecter ?",
-    "buy_credits": "Acheter des crédits"
+    "buy_credits": "Acheter des crédits",
+    "my_chats": "Mes Messages",
+    "browse_players": "Parcourir les joueurs",
+    "applications": "Candidatures",
+    "favorites": "Favoris",
+    "pipeline": "Pipeline",
+    "scouting_hub": "Centre de scouting",
+    "recommended": "Recommandés",
+    "team_groups": "Groupes d'équipe",
+    "portfolio": "Portfolio",
+    "watchlist": "Liste de suivi",
+    "players": "Joueurs",
+    "players_to_evaluate": "Joueurs à évaluer",
+    "evaluations": "Évaluations",
+    "browse": "Parcourir les joueurs"
   },
   "home": {
     "dashboard": "TABLEAU DE BORD",

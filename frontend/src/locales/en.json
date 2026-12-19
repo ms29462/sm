@@ -434,7 +434,21 @@
     "logout": "Logout",
     "sign_out": "Sign Out",
     "sign_out_confirm": "Are you sure you want to sign out?",
-    "buy_credits": "Buy Credits"
+    "buy_credits": "Buy Credits",
+    "my_chats": "My Chats",
+    "browse_players": "Browse Players",
+    "applications": "Applications",
+    "favorites": "Favorites",
+    "pipeline": "Pipeline",
+    "scouting_hub": "Scouting Hub",
+    "recommended": "Recommended",
+    "team_groups": "Team Groups",
+    "portfolio": "Portfolio",
+    "watchlist": "Watchlist",
+    "players": "Players",
+    "players_to_evaluate": "Players to Evaluate",
+    "evaluations": "Evaluations",
+    "browse": "Browse Players"
   },
   "home": {
     "dashboard": "DASHBOARD",
