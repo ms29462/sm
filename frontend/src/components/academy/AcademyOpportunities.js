@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router-dom';
 
 const AcademyOpportunities = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [opportunities, setOpportunities] = useState([]);
   const [players, setPlayers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -138,7 +138,7 @@ const AcademyOpportunities = () => {
                     {opp.salary_range && <span>{t('academy_opportunities.salary')} {opp.salary_range}</span>}
                     {opp.contract_duration && <span>{t('academy_opportunities.duration')} {opp.contract_duration}</span>}
                   </div>
-                  {opp.description && <p className="text-xs text-muted-foreground mt-2 line-clamp-2">{opp.description}</p>}
+                  {opp.description && <p className="text-xs text-muted-foreground mt-2 line-clamp-2">{(i18n.language === 'fr' ? opp.description_fr : opp.description_en) || opp.description}</p>}
                 </div>
                 <div className="flex flex-col items-end gap-2 flex-shrink-0">
                   {opp.credit_cost > 0 && (

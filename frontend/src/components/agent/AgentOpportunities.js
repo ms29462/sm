@@ -6,7 +6,7 @@ import { FileText, Building, MapPin, DollarSign, Clock, ExternalLink } from 'luc
 import { Link } from 'react-router-dom';
 
 const AgentOpportunities = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [opportunities, setOpportunities] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -96,7 +96,7 @@ const AgentOpportunities = () => {
                 )}
               </div>
 
-              <p className="text-muted-foreground text-sm">{opp.description}</p>
+              <p className="text-muted-foreground text-sm">{(i18n.language === 'fr' ? opp.description_fr : opp.description_en) || opp.description}</p>
               <div className="mt-4 flex justify-end">
                 <Link to={`/agent/opportunity/${opp.id}`}
                   className="flex items-center gap-1 text-xs font-bold text-primary hover:text-primary/80 transition-colors">

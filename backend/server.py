@@ -2909,6 +2909,29 @@ async def create_opportunity(opp: OpportunityCreate, background_tasks: Backgroun
     }
     await db.opportunities.insert_one(opp_doc)
 
+    # Auto-translate description in the background
+    async def _translate_opp(opp_id: str, description: str):
+        try:
+            from ai_service import _get_client
+            client = _get_client()
+            async def _t(lang):
+                r = await client.chat.completions.create(
+                    model="gpt-4o-mini",
+                    messages=[
+                        {"role": "system", "content": f"Translate the following soccer recruitment text to {lang}. Return ONLY the translation."},
+                        {"role": "user", "content": description},
+                    ],
+                    max_tokens=800, temperature=0.2,
+                )
+                return r.choices[0].message.content.strip()
+            desc_en, desc_fr = await asyncio.gather(_t("English"), _t("French"))
+            await db.opportunities.update_one({"id": opp_id}, {"$set": {"description_en": desc_en, "description_fr": desc_fr}})
+        except Exception as e:
+            logger.error(f"Auto-translate opportunity {opp_id}: {e}")
+
+    if opp.description:
+        background_tasks.add_task(_translate_opp, opp_doc["id"], opp.description)
+
     # Email admin about new opportunity pending review
     try:
         admin_email = os.environ.get("ADMIN_EMAIL")
