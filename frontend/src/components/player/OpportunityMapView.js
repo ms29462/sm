@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import { useNavigate } from 'react-router-dom';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import COUNTRY_COORDS from '@/data/countryCoordinates';
@@ -49,6 +50,7 @@ const FitBounds = ({ groups }) => {
 
 const OpportunityMapView = ({ filters, appliedIds, onApply }) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [allOpps, setAllOpps] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -124,7 +126,7 @@ const OpportunityMapView = ({ filters, appliedIds, onApply }) => {
                       <span style={{ fontSize: '11px', color: '#CCFF00', fontWeight: 700 }}>✓ Applied</span>
                     ) : (
                       <button
-                        onClick={() => onApply && onApply(opp)}
+                        onClick={() => navigate(`/player/opportunity/${opp.id}`)}
                         style={{
                           background: '#CCFF00', color: '#000', border: 'none',
                           padding: '4px 10px', borderRadius: '3px', fontSize: '11px',
