@@ -1,14 +1,17 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { api } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
-import { Briefcase, Search, Target, TrendingUp, CheckCircle, AlertCircle } from 'lucide-react';
+import { Briefcase, Search, Target, TrendingUp, CheckCircle, AlertCircle, List, Map } from 'lucide-react';
 import OpportunityCard from '@/components/player/OpportunityCard';
 import { useTranslation } from 'react-i18next';
 
+const OpportunityMapView = lazy(() => import('@/components/player/OpportunityMapView'));
+
 const PlayerOpportunities = () => {
   const { t } = useTranslation();
+  const [viewMode, setViewMode] = useState('list');
   const [opportunities, setOpportunities] = useState([]);
   const [matchScores, setMatchScores] = useState({});
   const [appliedIds, setAppliedIds] = useState(new Set());
@@ -113,9 +116,25 @@ const PlayerOpportunities = () => {
 
   return (
     <div className="p-4 md:p-8">
-      <div className="mb-8">
-        <h1 className="text-2xl md:text-3xl font-heading font-bold uppercase mb-2">{t('opportunities.title')}</h1>
-        <p className="text-muted-foreground">{t('opportunities.subtitle')}</p>
+      <div className="mb-8 flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl md:text-3xl font-heading font-bold uppercase mb-2">{t('opportunities.title')}</h1>
+          <p className="text-muted-foreground">{t('opportunities.subtitle')}</p>
+        </div>
+        <div className="flex items-center gap-1 bg-black/30 border border-border/50 rounded-sm p-1 mt-1 flex-shrink-0">
+          <button
+            onClick={() => setViewMode('list')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-bold transition-colors ${viewMode === 'list' ? 'bg-primary text-black' : 'text-muted-foreground hover:text-white'}`}
+          >
+            <List className="w-3.5 h-3.5" /> List
+          </button>
+          <button
+            onClick={() => setViewMode('map')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-bold transition-colors ${viewMode === 'map' ? 'bg-primary text-black' : 'text-muted-foreground hover:text-white'}`}
+          >
+            <Map className="w-3.5 h-3.5" /> Map
+          </button>
+        </div>
       </div>
 
       <div className="mb-6 space-y-3">
@@ -176,48 +195,60 @@ const PlayerOpportunities = () => {
           )}
         </div>
 
-      {(() => {
-        const displayed = searchTerm
-          ? opportunities.filter(o =>
-              o.club_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-              o.position?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-              o.league_level?.toLowerCase().includes(searchTerm.toLowerCase())
-            )
-          : opportunities;
-        return displayed.length === 0 ? (
-          <div data-testid="no-opportunities" className="bg-card border border-border/50 p-12 rounded-sm text-center">
-            <Briefcase className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-            <p className="text-muted-foreground">{t('opportunities.no_opportunities')}</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {displayed.map((opp) => {
-            const score = matchScores[opp.id];
-            return (
-              <OpportunityCard
-                key={opp.id}
-                opp={opp}
-                score={score}
-                testId={`opportunity-card-${opp.id}`}
-                onApply={(id) => handleApply(id)}
-                hasApplied={appliedIds.has(opp.id)}
-              />
+      {viewMode === 'map' ? (
+        <Suspense fallback={<div className="flex items-center justify-center h-96 text-primary font-heading">LOADING MAP...</div>}>
+          <OpportunityMapView
+            filters={{ country: filterCountry, position: filterPosition, league: filterLeague }}
+            appliedIds={appliedIds}
+            onApply={(opp) => handleApply(opp.id)}
+          />
+        </Suspense>
+      ) : (
+        <>
+          {(() => {
+            const displayed = searchTerm
+              ? opportunities.filter(o =>
+                  o.club_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                  o.position?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                  o.league_level?.toLowerCase().includes(searchTerm.toLowerCase())
+                )
+              : opportunities;
+            return displayed.length === 0 ? (
+              <div data-testid="no-opportunities" className="bg-card border border-border/50 p-12 rounded-sm text-center">
+                <Briefcase className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+                <p className="text-muted-foreground">{t('opportunities.no_opportunities')}</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {displayed.map((opp) => {
+                  const score = matchScores[opp.id];
+                  return (
+                    <OpportunityCard
+                      key={opp.id}
+                      opp={opp}
+                      score={score}
+                      testId={`opportunity-card-${opp.id}`}
+                      onApply={(id) => handleApply(id)}
+                      hasApplied={appliedIds.has(opp.id)}
+                    />
+                  );
+                })}
+              </div>
             );
-            })}
+          })()}
+          <div className="flex items-center justify-center gap-3 mt-8">
+            <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}
+              className="px-4 py-2 text-sm border border-white/10 rounded-sm disabled:opacity-30 hover:border-white/30 transition-colors">
+              {t('opportunities.previous')}
+            </button>
+            <span className="text-sm text-muted-foreground">{t('opportunities.page')} {page}{!hasMore ? ` / ${page}` : ""}</span>
+            <button onClick={() => setPage(p => p + 1)} disabled={!hasMore}
+              className="px-4 py-2 text-sm border border-white/10 rounded-sm disabled:opacity-30 hover:border-white/30 transition-colors">
+              {t('opportunities.next')}
+            </button>
           </div>
-        );
-      })()}
-      <div className="flex items-center justify-center gap-3 mt-8">
-        <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}
-          className="px-4 py-2 text-sm border border-white/10 rounded-sm disabled:opacity-30 hover:border-white/30 transition-colors">
-          {t('opportunities.previous')}
-        </button>
-        <span className="text-sm text-muted-foreground">{t('opportunities.page')} {page}{!hasMore ? ` / ${page}` : ""}</span>
-        <button onClick={() => setPage(p => p + 1)} disabled={!hasMore}
-          className="px-4 py-2 text-sm border border-white/10 rounded-sm disabled:opacity-30 hover:border-white/30 transition-colors">
-          {t('opportunities.next')}
-        </button>
-      </div>
+        </>
+      )}
     </div>
   );
 };
