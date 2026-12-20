@@ -126,7 +126,7 @@ const OpportunityMapView = ({ filters, appliedIds, onApply }) => {
                       <span style={{ fontSize: '11px', color: '#CCFF00', fontWeight: 700 }}>✓ Applied</span>
                     ) : (
                       <button
-                        onClick={() => navigate(`/player/opportunity/${opp.id}`)}
+                        onClick={() => window.open(`/player/opportunity/${opp.id}`, '_blank')}
                         style={{
                           background: '#CCFF00', color: '#000', border: 'none',
                           padding: '4px 10px', borderRadius: '3px', fontSize: '11px',
