@@ -32,7 +32,7 @@ const ClubOpportunityAnalytics = () => {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="p-8 text-primary font-heading">LOADING...</div>;
+  if (loading) return <LoadingSpinner />;
 
   return (
     <div className="p-4 md:p-8">

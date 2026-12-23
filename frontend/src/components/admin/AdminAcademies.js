@@ -47,7 +47,7 @@ const AdminAcademies = () => {
     finally { setDeleteId(null); }
   };
 
-  if (loading) return <div className="p-8 flex items-center justify-center"><div className="text-primary text-xl font-heading">LOADING...</div></div>;
+  if (loading) return <LoadingSpinner />;
 
   return (
     <div className="p-4 md:p-8">

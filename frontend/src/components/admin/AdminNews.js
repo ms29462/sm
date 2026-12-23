@@ -205,7 +205,7 @@ const AdminNews = () => {
       )}
 
       {/* Posts */}
-      {loading ? <div className="text-center py-8 text-primary font-heading">LOADING...</div> :
+      {loading ? <LoadingSpinner /> :
        posts.length === 0 ? (
         <div className="bg-card border border-border/50 p-12 rounded-sm text-center">
           <Newspaper className="w-12 h-12 text-muted-foreground mx-auto mb-4" />

@@ -325,9 +325,7 @@ const ClubApplications = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">{t('club_applications.loading')}</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

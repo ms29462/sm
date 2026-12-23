@@ -18,7 +18,7 @@ const MinorConsentGate = ({ children }) => {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="p-8 text-primary font-heading">{t('common.loading')}</div>;
+  if (loading) return <LoadingSpinner />;
 
   if (status && !status.has_access) {
     return (

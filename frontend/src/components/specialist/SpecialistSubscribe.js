@@ -46,7 +46,7 @@ const SpecialistSubscribe = () => {
     }
   };
 
-  if (loading) return <div className="p-8 text-primary font-heading">{t('specialist.subscribe.loading')}</div>;
+  if (loading) return <LoadingSpinner />;
 
   if (status?.sub_status !== "approved_awaiting_payment" && status?.sub_status !== "active" && status?.sub_status !== "past_due" && status?.sub_status !== "cancelled" && status?.sub_status !== "expired") {
     return (

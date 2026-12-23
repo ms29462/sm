@@ -59,7 +59,7 @@ const NewsFeed = () => {
     setLoading(false);
   };
 
-  if (loading) return <div className="p-8 text-center text-primary font-heading">LOADING...</div>;
+  if (loading) return <LoadingSpinner />;
 
   const pinnedPosts = posts.filter(p => p.pinned);
   const regularPosts = posts.filter(p => !p.pinned);

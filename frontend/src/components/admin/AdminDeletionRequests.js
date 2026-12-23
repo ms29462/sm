@@ -45,7 +45,7 @@ const AdminDeletionRequests = () => {
 
   const pending = requests.filter(r => r.status === "pending");
 
-  if (loading) return <div className="p-8 text-primary font-heading">LOADING...</div>;
+  if (loading) return <LoadingSpinner />;
 
   return (
     <div className="p-4 md:p-6">

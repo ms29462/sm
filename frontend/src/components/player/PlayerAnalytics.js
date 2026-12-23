@@ -38,7 +38,7 @@ const PlayerAnalytics = () => {
   }, [isPremium]);
 
   if (isPremium === null || loading) {
-    return <div className="p-8 text-primary font-heading">LOADING...</div>;
+    return <LoadingSpinner />;
   }
 
   if (!isPremium) {

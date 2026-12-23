@@ -54,7 +54,7 @@ const CollegeAgencyProfile = () => {
     }
   };
 
-  if (loading) return <div className="p-8 flex items-center justify-center"><div className="text-primary text-xl font-heading">{t("college_agency_profile.loading")}</div></div>;
+  if (loading) return <LoadingSpinner />;
 
   return (
     <div className="p-4 md:p-8">

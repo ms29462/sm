@@ -14,7 +14,7 @@ const ClubSubscriptionGate = ({ children }) => {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="p-8 text-primary font-heading">LOADING...</div>;
+  if (loading) return <LoadingSpinner />;
 
   if (!status?.is_approved) {
     return (

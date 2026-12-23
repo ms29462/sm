@@ -67,7 +67,7 @@ const AgentRepresentation = () => {
 
   const isRepresented = data.representation_status === "represented";
 
-  if (loading) return <div className="text-center py-8 text-primary font-heading">LOADING...</div>;
+  if (loading) return <LoadingSpinner />;
 
   return (
     <div className="space-y-6">

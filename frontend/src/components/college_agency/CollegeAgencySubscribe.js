@@ -22,7 +22,7 @@ const CollegeAgencySubscribe = () => {
     }
   };
 
-  if (loading) return <div className="p-8 text-primary font-heading">{t("college_agency_subscribe.loading")}</div>;
+  if (loading) return <LoadingSpinner />;
 
   const sub = status?.sub_status;
 

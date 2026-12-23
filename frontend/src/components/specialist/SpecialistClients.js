@@ -38,9 +38,7 @@ const SpecialistClients = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">{t('specialist.clients.loading')}</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

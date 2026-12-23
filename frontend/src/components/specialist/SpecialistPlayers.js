@@ -153,7 +153,7 @@ const SpecialistPlayers = () => {
       {/* Results */}
       {loading ? (
         <div className="text-center py-12">
-          <div className="text-primary text-xl font-heading">{t('specialist.players.loading')}</div>
+          <LoadingSpinner />
         </div>
       ) : players.length === 0 ? (
         <div className="bg-card border border-border p-12 rounded-sm text-center">

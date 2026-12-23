@@ -240,7 +240,7 @@ const FederationPlayers = () => {
       {/* Results */}
       {loading ? (
         <div className="text-center py-12">
-          <div className="text-primary text-xl font-heading">LOADING...</div>
+          <LoadingSpinner />
         </div>
       ) : players.length === 0 ? (
         <div className="bg-card border border-border/50 p-12 rounded-sm text-center">

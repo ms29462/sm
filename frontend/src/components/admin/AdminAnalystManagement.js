@@ -112,7 +112,7 @@ const AdminAnalystManagement = () => {
 
   const inputClass = "w-full bg-black/20 border border-white/10 rounded-sm px-3 h-10 text-sm text-white outline-none focus:border-primary";
 
-  if (loading) return <div className="p-8 text-primary font-heading">LOADING...</div>;
+  if (loading) return <LoadingSpinner />;
 
   return (
     <div className="p-4 md:p-6">

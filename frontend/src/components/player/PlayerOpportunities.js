@@ -108,9 +108,7 @@ const PlayerOpportunities = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">LOADING...</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 
@@ -196,7 +194,7 @@ const PlayerOpportunities = () => {
         </div>
 
       {viewMode === 'map' ? (
-        <Suspense fallback={<div className="flex items-center justify-center h-96 text-primary font-heading">LOADING MAP...</div>}>
+        <Suspense fallback={<LoadingSpinner />}>
           <OpportunityMapView
             filters={{ country: filterCountry, position: filterPosition, league: filterLeague }}
             appliedIds={appliedIds}

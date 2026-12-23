@@ -107,7 +107,7 @@ const CollegeAgencyOpportunities = () => {
   const filteredOpps = activeTab === "all" ? opportunities : opportunities.filter(o => { const s = o.status || "open"; if (activeTab === "published") return s === "published" || s === "open"; return s === activeTab; });
   const spotsLeft = (opp) => opp.max_applicants ? Math.max(opp.max_applicants - (opp.applicants_count ?? 0), 0) : null;
 
-  if (loading) return <div className="p-8 flex items-center justify-center"><div className="text-primary text-xl font-heading">{t("college_agency_opps.loading")}</div></div>;
+  if (loading) return <LoadingSpinner />;
 
   return (
     <div className="flex flex-col h-full">

@@ -59,7 +59,7 @@ const AdminColleges = () => {
   const toggleExpanded = (userId) =>
     setExpanded(prev => ({ ...prev, [userId]: !prev[userId] }));
 
-  if (loading) return <div className="p-8 text-center text-primary font-heading">LOADING...</div>;
+  if (loading) return <LoadingSpinner />;
 
   return (
     <div className="p-4 md:p-8">

@@ -109,7 +109,7 @@ const AcademyOpportunities = () => {
       </div>
 
       {loading ? (
-        <div className="p-8 flex items-center justify-center"><div className="text-primary text-xl font-heading">{t('academy_opportunities.loading')}</div></div>
+        <LoadingSpinner />
       ) : displayed.length === 0 ? (
         <div className="bg-card border border-border/50 p-12 rounded-sm text-center">
           <Briefcase className="w-12 h-12 text-muted-foreground mx-auto mb-4" />

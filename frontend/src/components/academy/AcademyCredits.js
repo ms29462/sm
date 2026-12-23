@@ -61,7 +61,7 @@ const AcademyCredits = () => {
     }
   };
 
-  if (loading) return <div className="p-8 text-primary font-heading">{t('academy_credits.loading')}</div>;
+  if (loading) return <LoadingSpinner />;
 
   const PACK_NAMES = {
     starter: "Starter Pack",

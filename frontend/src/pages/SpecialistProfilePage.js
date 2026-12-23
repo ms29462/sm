@@ -26,9 +26,7 @@ const SpecialistProfilePage = () => {
   };
 
   if (loading) return (
-    <div className="p-8 flex items-center justify-center">
-      <div className="text-primary text-xl font-heading">{t('specialist.public_profile.loading')}</div>
-    </div>
+    <LoadingSpinner />
   );
 
   if (!specialist) return (

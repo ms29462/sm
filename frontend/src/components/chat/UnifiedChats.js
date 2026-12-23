@@ -154,7 +154,7 @@ const UnifiedChats = () => {
       {activeTab === "chats" && (
         <div className="flex-1 overflow-y-auto">
           {loadingChats ? (
-            <div className="p-8 text-center text-primary font-heading">LOADING...</div>
+            <LoadingSpinner />
           ) : chats.length === 0 ? (
             <div className="p-12 text-center">
               <MessageCircle className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
@@ -189,7 +189,7 @@ const UnifiedChats = () => {
       {activeTab === "requests" && (
         <div className="flex-1 overflow-y-auto p-4 space-y-3">
           {loadingRequests ? (
-            <div className="p-8 text-center text-primary font-heading">LOADING...</div>
+            <LoadingSpinner />
           ) : requests.length === 0 ? (
             <div className="p-12 text-center">
               <Inbox className="w-12 h-12 text-muted-foreground mx-auto mb-4" />

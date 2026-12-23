@@ -227,7 +227,7 @@ const CollegeFitPage = () => {
     api.getMyPermissions().then(res => setIsPremium(res.data.status === "premium")).catch(() => setIsPremium(false));
   }, []);
 
-  if (isPremium === null) return <div className="p-8 text-primary font-heading">LOADING...</div>;
+  if (isPremium === null) return <LoadingSpinner />;
   if (!isPremium) return (
     <div className="p-4 md:p-8 flex items-center justify-center min-h-[60vh]">
       <PremiumUpgrade onClose={() => window.history.back()} />

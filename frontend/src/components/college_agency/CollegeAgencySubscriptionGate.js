@@ -16,7 +16,7 @@ const CollegeAgencySubscriptionGate = ({ children }) => {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="p-8 text-primary font-heading">{t("college_agency_sub_gate.loading")}</div>;
+  if (loading) return <LoadingSpinner />;
 
   if (!status?.is_approved) {
     return (

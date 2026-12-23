@@ -16,7 +16,7 @@ const AgentSubscriptionGate = ({ children }) => {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="p-8 text-primary font-heading">{t('agent.loading')}</div>;
+  if (loading) return <LoadingSpinner />;
 
   if (!status?.has_access) {
     return (
