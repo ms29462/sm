@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { Flag, Upload, CheckCircle, Globe, Calendar, MapPin } from "lucide-react";
 import { NATIONALITIES } from "@/lib/constants";
 import { useTranslation } from 'react-i18next';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const FederationProfile = () => {
   const [profile, setProfile] = useState(null);

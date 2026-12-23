@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { MessageCircle, Trash2, Eye, Plus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AdminChatManagement = () => {
   const navigate = useNavigate();

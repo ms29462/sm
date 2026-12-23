@@ -3,6 +3,7 @@ import { api } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { Activity, CheckCircle, XCircle, Shield, User, MapPin, Award } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AdminSpecialists = () => {
   const [specialists, setSpecialists] = useState([]);

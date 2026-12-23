@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Shield, User, Phone, Mail, Building, Calendar, Globe, Lock, Unlock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const inputClass = "w-full bg-black/20 border border-white/10 focus:border-primary rounded-sm px-3 h-10 text-sm text-white outline-none";
 const labelClass = "text-xs text-muted-foreground uppercase tracking-wide block mb-1";

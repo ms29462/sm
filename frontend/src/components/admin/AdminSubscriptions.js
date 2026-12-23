@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const PLAN_COLORS = {
   player_free: "text-gray-400 border-gray-500/30 bg-gray-500/10",

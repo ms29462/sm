@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AgentSubscriptionGate = ({ children }) => {
   const { t } = useTranslation();

@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { FolderOpen, Plus, Users, Trash2, ChevronRight } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const DEFAULT_TEAMS = [
   { name: 'Senior Team', description: 'Main national team' },

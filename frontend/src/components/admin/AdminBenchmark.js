@@ -3,6 +3,7 @@ import { api } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { Database, RefreshCw, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AdminBenchmark = () => {
   const [status, setStatus] = useState(null);

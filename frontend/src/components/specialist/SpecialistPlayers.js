@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { Users, Search, Heart, Eye, MapPin, User } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const POSITIONS = ['Goalkeeper', 'Defender', 'Midfielder', 'Forward', 'Striker', 'Winger'];
 const LEVELS = ['Professional', 'Semi-Professional', 'Amateur', 'Youth Academy', 'College/University'];

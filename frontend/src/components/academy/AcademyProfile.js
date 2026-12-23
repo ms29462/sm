@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { GraduationCap, Upload, CheckCircle, Globe, MapPin } from "lucide-react";
 import { NATIONALITIES } from "@/lib/constants";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AcademyProfile = () => {
   const [profile, setProfile] = useState(null);

@@ -4,6 +4,7 @@ import PremiumUpgrade from "@/components/player/PremiumUpgrade";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { GraduationCap } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const DIVISIONS = [
   { id: "NCAA Division I", label: "NCAA D1", description: "Top tier — highest standards", cost: "$30k-$70k USD/yr" },

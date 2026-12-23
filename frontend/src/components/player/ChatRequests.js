@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { MessageCircle, CheckCircle, XCircle, Clock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const ChatRequests = () => {
   const { t } = useTranslation();

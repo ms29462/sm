@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
 import { Trash2, CheckCircle, XCircle } from "lucide-react";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AdminDeletionRequests = () => {
   const [requests, setRequests] = useState([]);

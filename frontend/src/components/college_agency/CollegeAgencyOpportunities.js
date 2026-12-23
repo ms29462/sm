@@ -12,6 +12,7 @@ import { Briefcase, Plus, Trash2, Pencil, ChevronRight, Users, CalendarDays, Arr
 import { useAuth } from "@/context/AuthContext";
 import { POSITIONS } from "@/lib/constants";
 import { useTranslation } from "react-i18next";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const COLLEGE_LEVELS = [
   "NCAA Division I", "NCAA Division II", "NCAA Division III",

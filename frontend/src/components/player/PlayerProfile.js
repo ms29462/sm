@@ -44,6 +44,7 @@ const QUALITY_COLORS = {
 };
 
 import AgentRepresentation from '@/components/player/AgentRepresentation';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const PlayerProfile = () => {
   const { t } = useTranslation();

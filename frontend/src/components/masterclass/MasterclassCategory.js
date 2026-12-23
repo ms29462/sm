@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
 import { 
+import LoadingSpinner from '@/components/ui/loading-spinner';
   ArrowLeft, Bookmark, Clock, User, Play,
   Stethoscope, Trophy, School, Dumbbell, Brain, Filter
 } from 'lucide-react';

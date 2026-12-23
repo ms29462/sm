@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { Briefcase, Search, Target, TrendingUp, CheckCircle, AlertCircle, List, Map } from 'lucide-react';
 import OpportunityCard from '@/components/player/OpportunityCard';
 import { useTranslation } from 'react-i18next';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const OpportunityMapView = lazy(() => import('@/components/player/OpportunityMapView'));
 

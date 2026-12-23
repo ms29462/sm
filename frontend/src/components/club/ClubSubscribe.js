@@ -3,6 +3,7 @@ import { api } from "@/lib/api";
 import { toast } from "sonner";
 import { Check, Star } from "lucide-react";
 import { trackBeginCheckout } from "@/lib/analytics";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const PLANS = [
   {

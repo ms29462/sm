@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const ClubApprovalGate = ({ children }) => {
   const [status, setStatus] = useState(null);

@@ -3,6 +3,7 @@ import { api } from '@/lib/api';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { User, Clock, CheckCircle, X, Send, Briefcase } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const STATUS_STYLE = {
   pending:  { cls: 'border-yellow-500/30 text-yellow-400 bg-yellow-500/10', label: 'Pending',  icon: Clock },

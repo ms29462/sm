@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Check } from "lucide-react";
 import { trackBeginCheckout } from "@/lib/analytics";
 import { useTranslation } from "react-i18next";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const CollegeSubscribe = () => {
   const { t } = useTranslation();

@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { Users, Search, Heart, Eye, MapPin, User } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const COUNTRIES = [
   "Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria",

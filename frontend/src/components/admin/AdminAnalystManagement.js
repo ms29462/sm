@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const ANALYST_TYPES = ["Video Analyst","Performance Analyst","Scout","Technical Analyst","Data Analyst","Opposition Analyst"];
 const EXPERIENCE_OPTIONS = ["Less than 1 year","1-3 years","4-7 years","8+ years"];

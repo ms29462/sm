@@ -4,6 +4,7 @@ import { api } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { FileText, Users, X, ChevronDown } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const STATUS_COLORS = {
   submitted: "bg-blue-500/10 text-blue-500 border-blue-500/20",

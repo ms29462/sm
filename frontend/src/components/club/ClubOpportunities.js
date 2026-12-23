@@ -14,6 +14,7 @@ import { Briefcase, Plus, Trash2, Pencil, ChevronRight, Clock, Users, CalendarDa
 import { trackOpportunityPosted } from "@/lib/analytics";
 import { useAuth } from "@/context/AuthContext";
 import { POSITIONS } from "@/lib/constants";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const COUNTRIES = [
   "Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria",

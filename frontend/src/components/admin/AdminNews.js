@@ -3,6 +3,7 @@ import { api } from "@/lib/api";
 import { toast } from "sonner";
 import { Newspaper, Plus, Trash2, Pin, X, Pencil, Image, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const ROLES = [
   { id: "player", label: "Players" },

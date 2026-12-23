@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const TRANSACTION_LABELS = {
   email_verification: "Email verification reward",

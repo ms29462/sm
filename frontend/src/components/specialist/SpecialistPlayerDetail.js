@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import RequestChatDialog from '@/components/shared/RequestChatDialog';
 import {
+import LoadingSpinner from '@/components/ui/loading-spinner';
   ArrowLeft, User, MapPin, Calendar, Trophy,
   Heart, ExternalLink, Video, FileText
 } from 'lucide-react';

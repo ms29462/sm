@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { Heart, Users } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const ClubFavorites = () => {
   const { t } = useTranslation();

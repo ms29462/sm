@@ -4,6 +4,7 @@ import { api } from '@/lib/api';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { User, MapPin, Star, Globe, ArrowLeft, Briefcase, Clock, Languages, Award } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const SpecialistProfilePage = () => {
   const { specialistId } = useParams();

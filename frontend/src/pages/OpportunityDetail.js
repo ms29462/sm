@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { ArrowLeft, MapPin, Trophy, Clock, DollarSign, FileText, Building } from "lucide-react";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const OpportunityDetail = () => {
   const { opportunityId } = useParams();

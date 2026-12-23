@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
 import { Star, ShoppingCart } from "lucide-react";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const PACKS = [
   { id: "starter", nameKey: "pack_starter", credits: 10, price: "$4.99", color: "border-blue-500/30 bg-blue-500/5" },

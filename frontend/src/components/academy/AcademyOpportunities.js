@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
 import { Briefcase, Search, X, ChevronDown, Users, Star, ShoppingCart } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AcademyOpportunities = () => {
   const navigate = useNavigate();

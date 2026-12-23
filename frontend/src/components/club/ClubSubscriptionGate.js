@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
 import { useNavigate } from "react-router-dom";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const ClubSubscriptionGate = ({ children }) => {
   const [status, setStatus] = useState(null);

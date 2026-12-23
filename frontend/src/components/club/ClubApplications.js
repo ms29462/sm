@@ -9,6 +9,7 @@ import { FileText, X, User, Trophy, Activity, Flag, Ruler, Weight, Footprints, B
 import RequestChatDialog from '@/components/club/RequestChatDialog';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
 import RejectionFeedbackModal from '@/components/club/RejectionFeedbackModal';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const STATUS_OPTIONS = ["submitted", "under_review", "interested", "rejected"];
 const STATUS_COLORS = {

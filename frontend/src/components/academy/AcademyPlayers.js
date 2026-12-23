@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { Users, Plus, Edit2, Trash2, X, Upload, SlidersHorizontal, ChevronDown } from 'lucide-react';
 import { NATIONALITIES, LEVELS, LEAGUES } from '@/lib/constants';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const POSITIONS = ['GK', 'CB', 'LB', 'RB', 'DM', 'CM', 'AM', 'Winger', 'Striker'];
 const FEET = ['Left', 'Right', 'Both'];

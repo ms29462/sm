@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Users, GraduationCap, AlertCircle, CheckCircle, Briefcase } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const CollegeHome = () => {
   const navigate = useNavigate();

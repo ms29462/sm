@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { api } from '@/lib/api';
 import { toast } from 'sonner';
 import { User, MapPin, Briefcase, Star, Globe, Award, CheckCircle } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const BrowseAgents = () => {
   const navigate = useNavigate();

@@ -3,6 +3,7 @@ import { api } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import {
+import LoadingSpinner from '@/components/ui/loading-spinner';
   GraduationCap, Check, X, Trash2, ChevronDown, ChevronUp,
   Globe, Instagram, Linkedin, Facebook, MapPin, User, Mail, Phone, Calendar
 } from 'lucide-react';

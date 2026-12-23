@@ -4,6 +4,7 @@ import { api } from '@/lib/api';
 import { toast } from 'sonner';
 import { User, MapPin, Briefcase, Star, MessageCircle, Globe } from 'lucide-react';
 import RequestChatDialog from '@/components/club/RequestChatDialog';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const BrowseSpecialists = () => {
   const navigate = useNavigate();

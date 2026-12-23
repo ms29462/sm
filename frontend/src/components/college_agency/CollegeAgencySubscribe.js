@@ -3,6 +3,7 @@ import { api } from "@/lib/api";
 import { toast } from "sonner";
 import { Check, Clock, XCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const CollegeAgencySubscribe = () => {
   const { t } = useTranslation();

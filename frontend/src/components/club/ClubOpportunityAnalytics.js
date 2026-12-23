@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
 import { Eye, FileText, TrendingUp } from "lucide-react";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const STATUS_LABELS = {
   pending_review: "Under Review",

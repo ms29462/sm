@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
 import { GraduationCap, Check, X, Trash2, CheckCircle, Globe, MapPin } from "lucide-react";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AdminAcademies = () => {
   const [academies, setAcademies] = useState([]);

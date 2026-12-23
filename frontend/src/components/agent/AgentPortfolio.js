@@ -4,6 +4,7 @@ import { api } from '@/lib/api';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import {
+import LoadingSpinner from '@/components/ui/loading-spinner';
   Users, User, Plus, X, Trash2, Eye, Calendar, FileText,
   CheckCircle, XCircle, Clock, MapPin, ChevronDown, ChevronUp, Save
 } from 'lucide-react';

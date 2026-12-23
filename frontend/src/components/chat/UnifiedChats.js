@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { MessageCircle, CheckCircle, XCircle, Clock, Inbox, Zap } from "lucide-react";
 import { useNotifications } from "@/context/NotificationContext";
 import { useAuth } from "@/context/AuthContext";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const FREE_MESSAGE_LIMIT = 3;
 

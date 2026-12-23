@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { FileText, Building, MapPin, DollarSign, Clock, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AgentOpportunities = () => {
   const { t } = useTranslation();

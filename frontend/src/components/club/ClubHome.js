@@ -7,6 +7,7 @@ import { Users, TrendingUp, AlertCircle, Plus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import useSocket from "@/hooks/useSocket";
 import { useAuth } from "@/context/AuthContext";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const ClubHome = () => {
   const { t } = useTranslation();

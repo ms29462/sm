@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { Users, Heart, AlertCircle, CheckCircle, Clock, Activity, Briefcase } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const SpecialistHome = () => {
   const [profile, setProfile] = useState(null);

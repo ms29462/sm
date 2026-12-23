@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { Video, Trash2, Eye, Plus, Users } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AdminVideoManagement = () => {
   const navigate = useNavigate();

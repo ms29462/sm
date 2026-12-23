@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
 import { Newspaper, Pin, ArrowRight, X } from "lucide-react";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const getYouTubeId = (url) => {
   const match = url?.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/);

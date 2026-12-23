@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { Users, Heart, FileText, AlertCircle, CheckCircle, Clock, Briefcase } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AgentHome = () => {
   const { t } = useTranslation();

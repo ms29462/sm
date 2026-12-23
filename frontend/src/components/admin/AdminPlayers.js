@@ -8,6 +8,7 @@ import {
   Instagram, Twitter, Linkedin, Phone, Mail, Calendar, MapPin, Ban
 } from 'lucide-react';
 import PlayerRejectionModal from '@/components/admin/PlayerRejectionModal';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const Field = ({ label, value }) => {
   if (!value && value !== 0) return null;
