@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { api } from '@/lib/api';
 import { toast } from 'sonner';
 import { User, MapPin, Star, CheckCircle, X, Clock, Briefcase } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const STATUS_STYLE = {
   pending:  { cls: 'border-yellow-500/30 text-yellow-400 bg-yellow-500/10', label: 'Pending' },
@@ -41,9 +42,7 @@ const RepresentationRequests = () => {
   };
 
   if (loading) return (
-    <div className="p-8 flex items-center justify-center">
-      <div className="text-primary text-xl font-heading">LOADING...</div>
-    </div>
+    <LoadingSpinner />
   );
 
   const pending  = requests.filter(r => r.status === 'pending');

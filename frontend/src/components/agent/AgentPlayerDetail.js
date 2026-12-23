@@ -11,6 +11,7 @@ import {
   ArrowLeft, User, MapPin, Calendar, Trophy, Target,
   Heart, ExternalLink, Video, FileText
 } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AgentPlayerDetail = () => {
   const { t } = useTranslation();
@@ -64,9 +65,7 @@ const AgentPlayerDetail = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">{t('agent.loading')}</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

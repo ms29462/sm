@@ -3,6 +3,7 @@ import { api } from '@/lib/api';
 import { toast } from 'sonner';
 import { Users, Heart, FolderOpen, Flag, AlertCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const FederationHome = () => {
   const [profile, setProfile] = useState(null);
@@ -42,9 +43,7 @@ const FederationHome = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">{t('federation_home.loading')}</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

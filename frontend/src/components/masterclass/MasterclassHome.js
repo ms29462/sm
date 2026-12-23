@@ -4,10 +4,11 @@ import { api } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
-import { 
+import {
   GraduationCap, Heart, Search, Play, Clock, User,
   Stethoscope, Trophy, School, Dumbbell, Brain, Star, Bookmark
 } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const CATEGORY_INFO = {
   medical_recovery: {
@@ -126,9 +127,7 @@ const MasterclassHome = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">LOADING...</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

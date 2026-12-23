@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { toast } from 'sonner';
 import { ArrowLeft, User, CheckCircle, Heart, ExternalLink, Download, FolderPlus, Video, Calendar } from 'lucide-react';
 import RequestChatDialog from '@/components/shared/RequestChatDialog';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const FederationPlayerDetailView = () => {
   const { playerId } = useParams();
@@ -79,9 +80,7 @@ const FederationPlayerDetailView = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">LOADING...</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

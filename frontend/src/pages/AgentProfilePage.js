@@ -4,6 +4,7 @@ import { api } from '@/lib/api';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { User, MapPin, Star, Globe, ArrowLeft, Briefcase, Award, CheckCircle } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AgentProfilePage = () => {
   const { t } = useTranslation();
@@ -26,9 +27,7 @@ const AgentProfilePage = () => {
   };
 
   if (loading) return (
-    <div className="p-8 flex items-center justify-center">
-      <div className="text-primary text-xl font-heading">{t('agent.loading')}</div>
-    </div>
+    <LoadingSpinner />
   );
 
   if (!agent) return (

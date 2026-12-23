@@ -6,6 +6,7 @@ import 'leaflet/dist/leaflet.css';
 import COUNTRY_COORDS from '@/data/countryCoordinates';
 import { api } from '@/lib/api';
 import { useTranslation } from 'react-i18next';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 // Fix default marker icon broken by webpack
 delete L.Icon.Default.prototype._getIconUrl;
@@ -77,9 +78,7 @@ const OpportunityMapView = ({ filters, appliedIds, onApply }) => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-[500px] text-primary font-heading text-xl">
-        LOADING MAP...
-      </div>
+      <LoadingSpinner />
     );
   }
 

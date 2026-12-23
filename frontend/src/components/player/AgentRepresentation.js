@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Shield, User, Phone, Mail, Building, Calendar, Globe, Lock, Unlock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const inputClass = "w-full bg-black/20 border border-white/10 focus:border-primary rounded-sm px-3 h-10 text-sm text-white outline-none";
 const labelClass = "text-xs text-muted-foreground uppercase tracking-wide block mb-1";
@@ -67,7 +68,7 @@ const AgentRepresentation = () => {
 
   const isRepresented = data.representation_status === "represented";
 
-  if (loading) return <div className="text-center py-8 text-primary font-heading">LOADING...</div>;
+  if (loading) return <LoadingSpinner />;
 
   return (
     <div className="space-y-6">

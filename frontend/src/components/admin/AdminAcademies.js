@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
 import { GraduationCap, Check, X, Trash2, CheckCircle, Globe, MapPin } from "lucide-react";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AdminAcademies = () => {
   const [academies, setAcademies] = useState([]);
@@ -47,7 +48,7 @@ const AdminAcademies = () => {
     finally { setDeleteId(null); }
   };
 
-  if (loading) return <div className="p-8 flex items-center justify-center"><div className="text-primary text-xl font-heading">LOADING...</div></div>;
+  if (loading) return <LoadingSpinner />;
 
   return (
     <div className="p-4 md:p-8">

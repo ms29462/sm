@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { Building, Camera } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const LEAGUES = [
   'Premier League', 'La Liga', 'Bundesliga', 'Serie A', 'Ligue 1',
@@ -77,9 +78,7 @@ const ClubProfile = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">{t('club_profile.loading')}</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

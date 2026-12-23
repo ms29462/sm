@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const CollegePlayers = () => {
   const { t } = useTranslation();
@@ -36,9 +37,7 @@ const CollegePlayers = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">{t("college_players.loading")}</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

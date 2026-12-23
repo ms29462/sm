@@ -4,6 +4,7 @@ import PremiumUpgrade from "@/components/player/PremiumUpgrade";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { GraduationCap } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const DIVISIONS = [
   { id: "NCAA Division I", label: "NCAA D1", description: "Top tier — highest standards", cost: "$30k-$70k USD/yr" },
@@ -227,7 +228,7 @@ const CollegeFitPage = () => {
     api.getMyPermissions().then(res => setIsPremium(res.data.status === "premium")).catch(() => setIsPremium(false));
   }, []);
 
-  if (isPremium === null) return <div className="p-8 text-primary font-heading">LOADING...</div>;
+  if (isPremium === null) return <LoadingSpinner />;
   if (!isPremium) return (
     <div className="p-4 md:p-8 flex items-center justify-center min-h-[60vh]">
       <PremiumUpgrade onClose={() => window.history.back()} />

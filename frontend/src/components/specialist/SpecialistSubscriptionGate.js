@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const SpecialistSubscriptionGate = ({ children }) => {
   const [status, setStatus] = useState(null);
@@ -16,7 +17,7 @@ const SpecialistSubscriptionGate = ({ children }) => {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="p-8 text-primary font-heading">{t('specialist.sub_gate.loading')}</div>;
+  if (loading) return <LoadingSpinner />;
 
   if (!status?.has_access) {
     return (

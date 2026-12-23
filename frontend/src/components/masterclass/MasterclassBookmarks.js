@@ -4,6 +4,7 @@ import { api } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { ArrowLeft, Bookmark, Clock, User, Play, BookmarkX } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const MasterclassBookmarks = () => {
   const navigate = useNavigate();
@@ -49,9 +50,7 @@ const MasterclassBookmarks = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">LOADING...</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

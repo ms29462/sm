@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { ArrowLeft, Users, FileText, Target, Trash2, Edit2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const RatingBar = ({ value, label }) => {
   const color = value >= 8 ? "#22c55e" : value >= 6 ? "#eab308" : "#ef4444";
@@ -118,9 +119,7 @@ const TrackingOverview = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">LOADING...</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

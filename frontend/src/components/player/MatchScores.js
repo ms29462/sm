@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { TrendingUp, AlertCircle, CheckCircle, XCircle, Target, ExternalLink } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const SCORES_PER_PAGE = 5;
 
@@ -114,9 +115,7 @@ const MatchScores = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">{t('match_scores_extra.analyzing')}</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

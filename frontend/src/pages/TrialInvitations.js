@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { CalendarCheck, MapPin, Clock, CheckCircle, XCircle, Trophy } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const STATUS_STYLES = {
   pending: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20",
@@ -67,9 +68,7 @@ const TrialInvitations = () => {
   };
 
   if (loading) return (
-    <div className="p-8 flex items-center justify-center">
-      <div className="text-primary font-heading">LOADING...</div>
-    </div>
+    <LoadingSpinner />
   );
 
   return (

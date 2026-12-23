@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { Video, Trash2, Eye, Plus, Users } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AdminVideoManagement = () => {
   const navigate = useNavigate();
@@ -79,9 +80,7 @@ const AdminVideoManagement = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">LOADING...</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

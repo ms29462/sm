@@ -4,6 +4,7 @@ import { api } from "@/lib/api";
 import { toast } from "sonner";
 import { MessageCircle } from "lucide-react";
 import { useNotifications } from "@/context/NotificationContext";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const ChatList = () => {
   const navigate = useNavigate();
@@ -39,9 +40,7 @@ const ChatList = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">LOADING...</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

@@ -6,6 +6,7 @@ import { Plus, X, ChevronDown, Star, Flag, User, FileText, Trash2, ExternalLink 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useNavigate } from "react-router-dom";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const STAGES = [
   "New Application", "Under Review", "Video Reviewed", "Live Scouting",
@@ -254,7 +255,7 @@ const RecruitmentPipeline = () => {
   const inputClass = "w-full bg-black/20 border border-white/10 focus:border-primary rounded-sm h-9 px-3 text-sm text-white outline-none";
   const labelClass = "text-xs text-muted-foreground uppercase tracking-wide";
 
-  if (loading) return <div className="p-8 text-center text-primary font-heading">LOADING PIPELINE...</div>;
+  if (loading) return <LoadingSpinner />;
 
   return (
     <div className="p-6 h-full flex flex-col">

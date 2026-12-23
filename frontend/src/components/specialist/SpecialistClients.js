@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { Heart, Eye, MapPin, User, Trash2 } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const SpecialistClients = () => {
   const [players, setPlayers] = useState([]);
@@ -38,9 +39,7 @@ const SpecialistClients = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">{t('specialist.clients.loading')}</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

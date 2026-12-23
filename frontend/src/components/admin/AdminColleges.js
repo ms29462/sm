@@ -6,6 +6,7 @@ import {
   GraduationCap, Check, X, Trash2, ChevronDown, ChevronUp,
   Globe, Instagram, Linkedin, Facebook, MapPin, User, Mail, Phone, Calendar
 } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const Field = ({ label, value }) => {
   if (!value) return null;
@@ -59,7 +60,7 @@ const AdminColleges = () => {
   const toggleExpanded = (userId) =>
     setExpanded(prev => ({ ...prev, [userId]: !prev[userId] }));
 
-  if (loading) return <div className="p-8 text-center text-primary font-heading">LOADING...</div>;
+  if (loading) return <LoadingSpinner />;
 
   return (
     <div className="p-4 md:p-8">

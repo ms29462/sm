@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { Users, Search, Heart, Eye, MapPin, User } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const POSITIONS = ['Goalkeeper', 'Defender', 'Midfielder', 'Forward', 'Striker', 'Winger'];
 const LEVELS = ['Professional', 'Semi-Professional', 'Amateur', 'Youth Academy', 'College/University'];
@@ -153,7 +154,7 @@ const SpecialistPlayers = () => {
       {/* Results */}
       {loading ? (
         <div className="text-center py-12">
-          <div className="text-primary text-xl font-heading">{t('specialist.players.loading')}</div>
+          <LoadingSpinner />
         </div>
       ) : players.length === 0 ? (
         <div className="bg-card border border-border p-12 rounded-sm text-center">

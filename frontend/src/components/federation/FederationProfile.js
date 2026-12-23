@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { Flag, Upload, CheckCircle, Globe, Calendar, MapPin } from "lucide-react";
 import { NATIONALITIES } from "@/lib/constants";
 import { useTranslation } from 'react-i18next';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const FederationProfile = () => {
   const [profile, setProfile] = useState(null);
@@ -74,9 +75,7 @@ const FederationProfile = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">{t('federation_profile.loading')}</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

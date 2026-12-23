@@ -44,6 +44,7 @@ const QUALITY_COLORS = {
 };
 
 import AgentRepresentation from '@/components/player/AgentRepresentation';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const PlayerProfile = () => {
   const { t } = useTranslation();
@@ -250,9 +251,7 @@ const PlayerProfile = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">LOADING...</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

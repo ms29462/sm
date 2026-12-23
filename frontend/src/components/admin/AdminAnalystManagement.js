@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const ANALYST_TYPES = ["Video Analyst","Performance Analyst","Scout","Technical Analyst","Data Analyst","Opposition Analyst"];
 const EXPERIENCE_OPTIONS = ["Less than 1 year","1-3 years","4-7 years","8+ years"];
@@ -112,7 +113,7 @@ const AdminAnalystManagement = () => {
 
   const inputClass = "w-full bg-black/20 border border-white/10 rounded-sm px-3 h-10 text-sm text-white outline-none focus:border-primary";
 
-  if (loading) return <div className="p-8 text-primary font-heading">LOADING...</div>;
+  if (loading) return <LoadingSpinner />;
 
   return (
     <div className="p-4 md:p-6">

@@ -7,9 +7,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { toast } from 'sonner';
-import { 
+import {
   GraduationCap, Plus, Edit, Trash2, Eye, Star, Clock, User
 } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const CATEGORIES = [
   { value: 'medical_recovery', label: 'Medical Recovery' },
@@ -146,9 +147,7 @@ const AdminMasterclass = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">LOADING...</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

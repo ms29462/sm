@@ -10,6 +10,7 @@ import {
   ArrowLeft, User, MapPin, Calendar, Trophy,
   Heart, ExternalLink, Video, FileText
 } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const SpecialistPlayerDetail = () => {
   const { playerId } = useParams();
@@ -63,9 +64,7 @@ const SpecialistPlayerDetail = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">{t('specialist.player_detail.loading')}</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

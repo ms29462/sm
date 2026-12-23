@@ -7,6 +7,7 @@ import { Users, TrendingUp, AlertCircle, Plus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import useSocket from "@/hooks/useSocket";
 import { useAuth } from "@/context/AuthContext";
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const ClubHome = () => {
   const { t } = useTranslation();
@@ -65,9 +66,7 @@ const ClubHome = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">{t('club_home.loading')}</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

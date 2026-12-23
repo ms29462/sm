@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { api } from '@/lib/api';
 import { toast } from 'sonner';
 import { Users, Building, Flag, FileText, AlertCircle, Briefcase, Activity } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AdminHome = () => {
   const [stats, setStats] = useState(null);
@@ -24,9 +25,7 @@ const AdminHome = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">LOADING...</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

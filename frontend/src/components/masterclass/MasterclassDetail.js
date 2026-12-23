@@ -5,10 +5,11 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import ReactMarkdown from 'react-markdown';
-import { 
+import {
   ArrowLeft, Bookmark, Clock, User, Play, MessageCircle, 
   Send, Trash2, Eye, Calendar
 } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const MasterclassDetail = () => {
   const { masterclassId } = useParams();
@@ -112,9 +113,7 @@ const MasterclassDetail = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">LOADING...</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 

@@ -4,10 +4,11 @@ import { api } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
-import { 
+import {
   ArrowLeft, Bookmark, Clock, User, Play,
   Stethoscope, Trophy, School, Dumbbell, Brain, Filter
 } from 'lucide-react';
+import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const CATEGORY_INFO = {
   medical_recovery: { name: 'Medical Recovery', icon: Stethoscope, color: 'text-red-500' },
@@ -88,9 +89,7 @@ const MasterclassCategory = () => {
 
   if (loading) {
     return (
-      <div className="p-8 flex items-center justify-center">
-        <div className="text-primary text-xl font-heading">LOADING...</div>
-      </div>
+      <LoadingSpinner />
     );
   }
 
