@@ -6,7 +6,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import ReactMarkdown from 'react-markdown';
 import { 
-import LoadingSpinner from '@/components/ui/loading-spinner';
   ArrowLeft, Bookmark, Clock, User, Play, MessageCircle, 
   Send, Trash2, Eye, Calendar
 } from 'lucide-react';
@@ -113,7 +112,9 @@ const MasterclassDetail = () => {
 
   if (loading) {
     return (
-      <LoadingSpinner />
+      <div className="p-8 flex items-center justify-center">
+        <div className="text-primary text-xl font-heading">LOADING...</div>
+      </div>
     );
   }
 

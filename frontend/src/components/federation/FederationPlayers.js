@@ -7,7 +7,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { toast } from 'sonner';
 import { Users, Search, User, Heart, Eye } from 'lucide-react';
 import { POSITIONS, NATIONALITIES, LEVELS } from '@/lib/constants';
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const COUNTRIES = [
   "Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria",
@@ -241,7 +240,7 @@ const FederationPlayers = () => {
       {/* Results */}
       {loading ? (
         <div className="text-center py-12">
-          <LoadingSpinner />
+          <div className="text-primary text-xl font-heading">LOADING...</div>
         </div>
       ) : players.length === 0 ? (
         <div className="bg-card border border-border/50 p-12 rounded-sm text-center">

@@ -3,7 +3,6 @@ import { api } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import {
-import LoadingSpinner from '@/components/ui/loading-spinner';
   GraduationCap, Check, X, Trash2, ChevronDown, ChevronUp,
   Globe, Instagram, Linkedin, Facebook, MapPin, User, Mail, Phone, Calendar
 } from 'lucide-react';
@@ -60,7 +59,7 @@ const AdminColleges = () => {
   const toggleExpanded = (userId) =>
     setExpanded(prev => ({ ...prev, [userId]: !prev[userId] }));
 
-  if (loading) return <LoadingSpinner />;
+  if (loading) return <div className="p-8 text-center text-primary font-heading">LOADING...</div>;
 
   return (
     <div className="p-4 md:p-8">

@@ -3,7 +3,6 @@ import { api } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { MessageSquare, CheckCircle, XCircle, Clock, Plus, Building, Briefcase, Activity, Trash2 } from 'lucide-react';
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AdminChatRequests = () => {
   const [requests, setRequests] = useState([]);
@@ -106,7 +105,9 @@ const AdminChatRequests = () => {
 
   if (loading) {
     return (
-      <LoadingSpinner />
+      <div className="p-8 flex items-center justify-center">
+        <div className="text-primary text-xl font-heading">LOADING...</div>
+      </div>
     );
   }
 

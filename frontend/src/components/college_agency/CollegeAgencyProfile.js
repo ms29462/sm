@@ -6,7 +6,6 @@ import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { Building, Camera } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const COUNTRIES = ["Afghanistan","Albania","Algeria","Angola","Argentina","Australia","Austria","Belgium","Bolivia","Brazil","Cameroon","Canada","Chile","China","Colombia","Congo","Costa Rica","Croatia","Czech Republic","Denmark","DR Congo","Ecuador","Egypt","England","Ethiopia","Finland","France","Germany","Ghana","Greece","Guinea","Honduras","Hungary","India","Indonesia","Iran","Ireland","Israel","Italy","Ivory Coast","Jamaica","Japan","Jordan","Kenya","Mali","Mexico","Morocco","Netherlands","New Zealand","Nigeria","Norway","Panama","Paraguay","Peru","Poland","Portugal","Romania","Russia","Saudi Arabia","Scotland","Senegal","Serbia","South Africa","South Korea","Spain","Sweden","Switzerland","Tunisia","Turkey","Uganda","Ukraine","United Kingdom","United States","Uruguay","Venezuela","Wales","Zambia","Zimbabwe"];
 
@@ -55,7 +54,7 @@ const CollegeAgencyProfile = () => {
     }
   };
 
-  if (loading) return <LoadingSpinner />;
+  if (loading) return <div className="p-8 flex items-center justify-center"><div className="text-primary text-xl font-heading">{t("college_agency_profile.loading")}</div></div>;
 
   return (
     <div className="p-4 md:p-8">

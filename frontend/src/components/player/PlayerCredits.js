@@ -4,7 +4,6 @@ import { toast } from "sonner";
 import { Star, Check, Clock, ShoppingCart, History } from "lucide-react";
 import PremiumUpgrade from "@/components/player/PremiumUpgrade";
 import { useTranslation } from 'react-i18next';
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const PACKS = [
   { id: "starter", credits: 10, price: "$4.99", color: "border-blue-500/30 bg-blue-500/5" },
@@ -108,7 +107,7 @@ const PlayerCredits = () => {
     }
   };
 
-  if (loading) return <LoadingSpinner />;
+  if (loading) return <div className="p-8 text-primary font-heading">LOADING...</div>;
 
   return (
     <div className="p-4 md:p-6">

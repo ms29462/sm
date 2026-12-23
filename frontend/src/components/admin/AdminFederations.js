@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
 import { Flag, Check, X, Trash2, CheckCircle, Globe, MapPin, Calendar } from "lucide-react";
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AdminFederations = () => {
   const [federations, setFederations] = useState([]);
@@ -66,7 +65,9 @@ const AdminFederations = () => {
 
   if (loading) {
     return (
-      <LoadingSpinner />
+      <div className="p-8 flex items-center justify-center">
+        <div className="text-primary text-xl font-heading">LOADING...</div>
+      </div>
     );
   }
 

@@ -7,7 +7,6 @@ import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import RequestChatDialog from '@/components/shared/RequestChatDialog';
 import {
-import LoadingSpinner from '@/components/ui/loading-spinner';
   ArrowLeft, User, MapPin, Calendar, Trophy,
   Heart, ExternalLink, Video, FileText
 } from 'lucide-react';
@@ -64,7 +63,9 @@ const SpecialistPlayerDetail = () => {
 
   if (loading) {
     return (
-      <LoadingSpinner />
+      <div className="p-8 flex items-center justify-center">
+        <div className="text-primary text-xl font-heading">{t('specialist.player_detail.loading')}</div>
+      </div>
     );
   }
 

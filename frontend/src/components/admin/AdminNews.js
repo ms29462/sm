@@ -3,7 +3,6 @@ import { api } from "@/lib/api";
 import { toast } from "sonner";
 import { Newspaper, Plus, Trash2, Pin, X, Pencil, Image, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const ROLES = [
   { id: "player", label: "Players" },
@@ -206,7 +205,7 @@ const AdminNews = () => {
       )}
 
       {/* Posts */}
-      {loading ? <LoadingSpinner /> :
+      {loading ? <div className="text-center py-8 text-primary font-heading">LOADING...</div> :
        posts.length === 0 ? (
         <div className="bg-card border border-border/50 p-12 rounded-sm text-center">
           <Newspaper className="w-12 h-12 text-muted-foreground mx-auto mb-4" />

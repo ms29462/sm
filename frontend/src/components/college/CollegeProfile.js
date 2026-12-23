@@ -7,7 +7,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { GraduationCap, Camera, Globe, MapPin, CheckCircle, Instagram, Linkedin, Facebook } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const COUNTRIES = ["Afghanistan","Albania","Algeria","Angola","Argentina","Australia","Austria","Belgium","Bolivia","Brazil","Cameroon","Canada","Chile","China","Colombia","Congo","Costa Rica","Croatia","Czech Republic","Denmark","DR Congo","Ecuador","Egypt","England","Ethiopia","Finland","France","Germany","Ghana","Greece","Guinea","Honduras","Hungary","India","Indonesia","Iran","Ireland","Israel","Italy","Ivory Coast","Jamaica","Japan","Jordan","Kenya","Mali","Mexico","Morocco","Netherlands","New Zealand","Nigeria","Norway","Panama","Paraguay","Peru","Poland","Portugal","Romania","Russia","Saudi Arabia","Scotland","Senegal","Serbia","South Africa","South Korea","Spain","Sweden","Switzerland","Tunisia","Turkey","Uganda","Ukraine","United Kingdom","United States","Uruguay","Venezuela","Wales","Zambia","Zimbabwe"];
 
@@ -104,7 +103,9 @@ const CollegeProfile = () => {
 
   if (loading) {
     return (
-      <LoadingSpinner />
+      <div className="p-8 flex items-center justify-center">
+        <div className="text-primary text-xl font-heading">{t("college_profile.loading")}</div>
+      </div>
     );
   }
 

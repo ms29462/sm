@@ -8,7 +8,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { Users, Search, Heart, Eye, MapPin, User } from 'lucide-react';
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const COUNTRIES = [
   "Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria",
@@ -240,7 +239,7 @@ const AgentPlayers = () => {
       {/* Results */}
       {loading ? (
         <div className="text-center py-12">
-          <LoadingSpinner />
+          <div className="text-primary text-xl font-heading">{t('agent.loading')}</div>
         </div>
       ) : players.length === 0 ? (
         <div className="bg-card border border-border p-12 rounded-sm text-center">

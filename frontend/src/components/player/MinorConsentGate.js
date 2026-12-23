@@ -3,7 +3,6 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const MinorConsentGate = ({ children }) => {
   const { t } = useTranslation();
@@ -19,7 +18,7 @@ const MinorConsentGate = ({ children }) => {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <LoadingSpinner />;
+  if (loading) return <div className="p-8 text-primary font-heading">{t('common.loading')}</div>;
 
   if (status && !status.has_access) {
     return (

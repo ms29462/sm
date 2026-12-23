@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { api } from '@/lib/api';
 import { toast } from 'sonner';
 import { User, MapPin, Briefcase, Star, Globe, Award, CheckCircle } from 'lucide-react';
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const BrowseAgents = () => {
   const navigate = useNavigate();
@@ -32,7 +31,9 @@ const BrowseAgents = () => {
   });
 
   if (loading) return (
-    <LoadingSpinner />
+    <div className="p-8 flex items-center justify-center">
+      <div className="text-primary text-xl font-heading">LOADING...</div>
+    </div>
   );
 
   return (

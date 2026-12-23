@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const DISCOVERY_STATUSES = ["Not Contacted","Contacted","Call Scheduled","Call Completed","Approved","Rejected","Additional Information Required"];
 const TIERS = ["Amateur Club","Semi-Professional Club","Professional Club"];
@@ -72,7 +71,7 @@ const AdminClubApplications = ({ mode = "all" }) => {
     }
   };
 
-  if (loading) return <LoadingSpinner />;
+  if (loading) return <div className="p-8 text-primary font-heading">LOADING...</div>;
 
   return (
     <div className="p-4 md:p-6">

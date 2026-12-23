@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
 import { Newspaper, Pin, ArrowRight, X } from "lucide-react";
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const getYouTubeId = (url) => {
   const match = url?.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/);
@@ -60,7 +59,7 @@ const NewsFeed = () => {
     setLoading(false);
   };
 
-  if (loading) return <LoadingSpinner />;
+  if (loading) return <div className="p-8 text-center text-primary font-heading">LOADING...</div>;
 
   const pinnedPosts = posts.filter(p => p.pinned);
   const regularPosts = posts.filter(p => !p.pinned);

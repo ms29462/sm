@@ -5,7 +5,6 @@ import { toast } from "sonner";
 import { Users, GraduationCap, AlertCircle, CheckCircle, Briefcase } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const CollegeHome = () => {
   const navigate = useNavigate();
@@ -30,7 +29,9 @@ const CollegeHome = () => {
 
   if (loading) {
     return (
-      <LoadingSpinner />
+      <div className="p-8 flex items-center justify-center">
+        <div className="text-primary text-xl font-heading">{t("college_home.loading")}</div>
+      </div>
     );
   }
 

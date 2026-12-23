@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
 import { 
-import LoadingSpinner from '@/components/ui/loading-spinner';
   ArrowLeft, Bookmark, Clock, User, Play,
   Stethoscope, Trophy, School, Dumbbell, Brain, Filter
 } from 'lucide-react';
@@ -89,7 +88,9 @@ const MasterclassCategory = () => {
 
   if (loading) {
     return (
-      <LoadingSpinner />
+      <div className="p-8 flex items-center justify-center">
+        <div className="text-primary text-xl font-heading">LOADING...</div>
+      </div>
     );
   }
 

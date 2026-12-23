@@ -1,13 +1,14 @@
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const ProtectedRoute = ({ children, role, roles }) => {
   const { user, loading } = useAuth();
 
   if (loading) {
     return (
-      <LoadingSpinner />
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="text-primary text-xl font-heading">LOADING...</div>
+      </div>
     );
   }
 

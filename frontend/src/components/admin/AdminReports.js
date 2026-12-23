@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
 import { Flag, AlertTriangle, Ban, ShieldOff, CheckCircle } from "lucide-react";
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const CATEGORY_LABELS = {
   suspicious_behavior: "Suspicious Behavior",
@@ -77,7 +76,7 @@ const AdminReports = () => {
     { id: "all", label: "All", count: reports.length },
   ];
 
-  if (loading) return <LoadingSpinner />;
+  if (loading) return <div className="p-8 text-primary font-heading">LOADING...</div>;
 
   return (
     <div className="p-4 md:p-6">

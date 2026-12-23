@@ -8,7 +8,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { 
-import LoadingSpinner from '@/components/ui/loading-spinner';
   GraduationCap, Plus, Edit, Trash2, Eye, Star, Clock, User
 } from 'lucide-react';
 
@@ -147,7 +146,9 @@ const AdminMasterclass = () => {
 
   if (loading) {
     return (
-      <LoadingSpinner />
+      <div className="p-8 flex items-center justify-center">
+        <div className="text-primary text-xl font-heading">LOADING...</div>
+      </div>
     );
   }
 

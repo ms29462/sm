@@ -8,7 +8,6 @@ import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { Users, Plus, Edit2, Trash2, X, Upload, SlidersHorizontal, ChevronDown } from 'lucide-react';
 import { NATIONALITIES, LEVELS, LEAGUES } from '@/lib/constants';
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const POSITIONS = ['GK', 'CB', 'LB', 'RB', 'DM', 'CM', 'AM', 'Winger', 'Striker'];
 const FEET = ['Left', 'Right', 'Both'];
@@ -168,7 +167,7 @@ const AcademyPlayers = () => {
     </div>
   );
 
-  if (loading) return <LoadingSpinner />;
+  if (loading) return <div className="p-8 flex items-center justify-center"><div className="text-primary text-xl font-heading">{t('academy_players.loading')}</div></div>;
 
   return (
     <div className="p-4 md:p-8">

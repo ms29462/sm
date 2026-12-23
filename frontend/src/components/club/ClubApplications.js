@@ -9,7 +9,6 @@ import { FileText, X, User, Trophy, Activity, Flag, Ruler, Weight, Footprints, B
 import RequestChatDialog from '@/components/club/RequestChatDialog';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
 import RejectionFeedbackModal from '@/components/club/RejectionFeedbackModal';
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const STATUS_OPTIONS = ["submitted", "under_review", "interested", "rejected"];
 const STATUS_COLORS = {
@@ -326,7 +325,9 @@ const ClubApplications = () => {
 
   if (loading) {
     return (
-      <LoadingSpinner />
+      <div className="p-8 flex items-center justify-center">
+        <div className="text-primary text-xl font-heading">{t('club_applications.loading')}</div>
+      </div>
     );
   }
 

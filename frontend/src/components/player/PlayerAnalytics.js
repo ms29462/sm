@@ -3,7 +3,6 @@ import { api } from "@/lib/api";
 import PremiumUpgrade from "@/components/player/PremiumUpgrade";
 import { Eye, Heart, Target, TrendingUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const StatCard = ({ icon: Icon, label, value, accent }) => (
   <div className="bg-card border border-border/50 rounded-sm p-5">
@@ -39,7 +38,7 @@ const PlayerAnalytics = () => {
   }, [isPremium]);
 
   if (isPremium === null || loading) {
-    return <LoadingSpinner />;
+    return <div className="p-8 text-primary font-heading">LOADING...</div>;
   }
 
   if (!isPremium) {

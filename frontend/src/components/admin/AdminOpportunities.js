@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const STATUS_COLORS = {
   pending_review: "text-yellow-400 bg-yellow-500/10 border-yellow-500/20",
@@ -136,7 +135,7 @@ const AdminOpportunities = () => {
     { id: "all", label: "All", count: opportunities.length },
   ];
 
-  if (loading) return <LoadingSpinner />;
+  if (loading) return <div className="p-8 text-primary font-heading">LOADING...</div>;
 
   return (
     <div className="p-4 md:p-6">

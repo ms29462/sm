@@ -9,7 +9,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { User, Save, CheckCircle, Briefcase } from 'lucide-react';
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const COUNTRIES = [
   'England', 'Spain', 'Germany', 'France', 'Italy', 'Portugal', 'Netherlands', 'Belgium',
@@ -125,7 +124,9 @@ const AgentProfile = () => {
 
   if (loading) {
     return (
-      <LoadingSpinner />
+      <div className="p-8 flex items-center justify-center">
+        <div className="text-primary text-xl font-heading">{t('agent.loading')}</div>
+      </div>
     );
   }
 

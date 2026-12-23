@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const ClubApprovalGate = ({ children }) => {
   const [status, setStatus] = useState(null);
@@ -13,7 +12,7 @@ const ClubApprovalGate = ({ children }) => {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <LoadingSpinner />;
+  if (loading) return <div className="p-8 text-primary font-heading">LOADING...</div>;
 
   if (!status?.is_approved) {
     return (

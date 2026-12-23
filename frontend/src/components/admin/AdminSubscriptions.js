@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const PLAN_COLORS = {
   player_free: "text-gray-400 border-gray-500/30 bg-gray-500/10",
@@ -99,7 +98,7 @@ const AdminSubscriptions = () => {
     s.plan_id?.toLowerCase().includes(searchEmail.toLowerCase())
   );
 
-  if (loading) return <LoadingSpinner />;
+  if (loading) return <div className="p-8 text-primary font-heading">LOADING...</div>;
 
   return (
     <div className="p-4 md:p-6">

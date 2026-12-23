@@ -3,7 +3,6 @@ import { api } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { Activity, CheckCircle, XCircle, Shield, User, MapPin, Award } from 'lucide-react';
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const AdminSpecialists = () => {
   const [specialists, setSpecialists] = useState([]);
@@ -57,7 +56,9 @@ const AdminSpecialists = () => {
 
   if (loading) {
     return (
-      <LoadingSpinner />
+      <div className="p-8 flex items-center justify-center">
+        <div className="text-primary text-xl font-heading">LOADING...</div>
+      </div>
     );
   }
 

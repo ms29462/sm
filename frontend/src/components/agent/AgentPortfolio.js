@@ -4,7 +4,6 @@ import { api } from '@/lib/api';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import {
-import LoadingSpinner from '@/components/ui/loading-spinner';
   Users, User, Plus, X, Trash2, Eye, Calendar, FileText,
   CheckCircle, XCircle, Clock, MapPin, ChevronDown, ChevronUp, Save
 } from 'lucide-react';
@@ -165,7 +164,9 @@ const AgentPortfolio = () => {
   const activeCount = portfolio.filter(e => e.status === 'active').length;
 
   if (loading) return (
-    <LoadingSpinner />
+    <div className="p-8 flex items-center justify-center">
+      <div className="text-primary text-xl font-heading">{t('agent.loading')}</div>
+    </div>
   );
 
   return (

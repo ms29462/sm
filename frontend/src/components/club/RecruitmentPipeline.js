@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from "react";
-import LoadingSpinner from '@/components/ui/loading-spinner';
 import { useTranslation } from "react-i18next";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
@@ -255,7 +254,7 @@ const RecruitmentPipeline = () => {
   const inputClass = "w-full bg-black/20 border border-white/10 focus:border-primary rounded-sm h-9 px-3 text-sm text-white outline-none";
   const labelClass = "text-xs text-muted-foreground uppercase tracking-wide";
 
-  if (loading) return <LoadingSpinner />;
+  if (loading) return <div className="p-8 text-center text-primary font-heading">LOADING PIPELINE...</div>;
 
   return (
     <div className="p-6 h-full flex flex-col">

@@ -10,7 +10,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { toast } from 'sonner';
 import { Users, Search, Heart, CheckCircle, Sparkles } from 'lucide-react';
 import { POSITIONS, LEVELS, COUNTRIES } from '@/lib/constants';
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const BADGE_ICONS = {
   verified_profile: "✓", match_ready: "⚡", scout_approved: "👁", professional_experience: "🏆",
@@ -178,7 +177,9 @@ const ClubPlayers = () => {
 
   if (loading) {
     return (
-      <LoadingSpinner />
+      <div className="p-8 flex items-center justify-center">
+        <div className="text-primary text-xl font-heading">{t('club_players.loading')}</div>
+      </div>
     );
   }
 

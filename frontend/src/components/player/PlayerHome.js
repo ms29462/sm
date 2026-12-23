@@ -7,7 +7,6 @@ import { Briefcase, TrendingUp, AlertCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import ProfileCompletionBanner from '@/components/player/ProfileCompletionBanner';
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const PlayerHome = () => {
   const { t } = useTranslation();
@@ -47,7 +46,9 @@ const PlayerHome = () => {
 
   if (loading) {
     return (
-      <LoadingSpinner />
+      <div className="p-8 flex items-center justify-center">
+        <div className="text-primary text-xl font-heading">LOADING...</div>
+      </div>
     );
   }
 

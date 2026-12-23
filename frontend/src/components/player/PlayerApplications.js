@@ -4,7 +4,6 @@ import { toast } from 'sonner';
 import { FileText } from 'lucide-react';
 import useSocket from '@/hooks/useSocket';
 import { useTranslation } from 'react-i18next';
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const STATUS_COLORS = {
   submitted: 'bg-blue-500/10 text-blue-500 border-blue-500/20',
@@ -117,7 +116,9 @@ const PlayerApplications = () => {
 
   if (loading) {
     return (
-      <LoadingSpinner />
+      <div className="p-8 flex items-center justify-center">
+        <div className="text-primary text-xl font-heading">LOADING...</div>
+      </div>
     );
   }
 

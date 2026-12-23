@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { ArrowLeft, MapPin, Trophy, Clock, DollarSign, FileText, Building } from "lucide-react";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
-import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const OpportunityDetail = () => {
   const { opportunityId } = useParams();
@@ -75,7 +74,9 @@ const OpportunityDetail = () => {
   };
 
   if (loading) return (
-    <LoadingSpinner />
+    <div className="p-8 flex items-center justify-center">
+      <div className="text-primary text-xl font-heading">LOADING...</div>
+    </div>
   );
 
   if (!opportunity) return (
